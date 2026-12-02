@@ -1,8 +1,8 @@
 {
-  "versionCode": 400036,
-  "versionName": "4.1.36",
-  "url": "https://raw.githubusercontent.com/panZaba/DeskClock-releases/main/beta/DeskClock-400036.apk",
-  "sha256": "ba50fd2ebbc3abef7daa41bffd058b6ea25bc768908d597ef0edd5d96eaa54e1",
-  "changelog": "Delete github/workflows directory",
+  "versionCode": 400045,
+  "versionName": "4.1.45",
+  "url": "https://raw.githubusercontent.com/panZaba/DeskClock-releases/main/beta/DeskClock-400045.apk",
+  "sha256": "0bfcf656d31362e7550a47ddf55e4482a113268d3a898d9e37f03591b00d7278",
+  "changelog": "Add files via upload",
   "channel": "beta"
 }
