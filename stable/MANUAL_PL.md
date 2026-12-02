@@ -6,11 +6,22 @@ Instrukcja dotyczy bieżącej wersji aplikacji publikowanej w repozytorium `panZ
 
 DeskClock pracuje w orientacji poziomej i wyświetla konfigurowalne pola: zegar, datę, kalendarz, ostrzeżenia IMGW, temperaturę, minimum/maksimum, prognozę, stan Wi‑Fi i czas odświeżenia, ciśnienie, dużą ikonę pogody oraz ikonę radia.
 
-- Krótkie dotknięcie zegara wymusza odświeżenie pogody i kalendarza.
+- Krótkie dotknięcie zegara zeruje cykl odświeżania do `n=1`. Pogoda zostanie pobrana po 10 sekundach, a ostrzeżenia IMGW bezpośrednio po niej.
 - Długie przytrzymanie zegara otwiera **Ustawienia**.
 - Długie przytrzymanie dowolnego innego widocznego pola otwiera edytor układu i od razu zaznacza to pole.
 - Krótkie dotknięcie ikony radia otwiera panel radia.
 - Krótkie dotknięcie ostrzeżenia otwiera jego szczegóły.
+- Jeżeli pojawi się etykieta **Aktualizacja**, jej dotknięcie otwiera Ustawienia od razu w sekcji **Aktualizacje**.
+
+### Cykl odświeżania
+
+Od startu aplikacji DeskClock pracuje w cyklu 5-minutowym. Licznik przyjmuje kolejno `n=1`, `n=2`, `n=3`, a potem wraca do `n=1`.
+
+- `+10 s` — pogoda i bezpośrednio po niej ostrzeżenia IMGW, tylko dla `n=1` (co 15 minut),
+- `+90 s` — kalendarz w każdym cyklu,
+- `+270 s` — sprawdzenie aktualizacji: kanał **Beta** w każdym cyklu, kanał **Stable** tylko dla `n=3`.
+
+Odtwarzanie radia nie wstrzymuje harmonogramu. Operacje sieciowe są wykonywane poza głównym wątkiem, z niskim priorytetem.
 
 ## Edytor układu WYSIWYG
 
@@ -29,7 +40,7 @@ W edytorze można przesuwać pola, zmieniać ich rozmiar uchwytami w rogach, ukr
 - Plik nie zawiera ustawień pogody, radia, kalendarza ani innych danych aplikacji.
 - Layouty są przypisane do kubełka proporcji **4:3**, **20:9** albo **inne**. Aplikacja blokuje import pliku z innego kubełka.
 
-Plik wyeksportowany na urządzeniu docelowym może zostać umieszczony w repo jako `app/src/main/assets/default_layout.json`. Wtedy staje się nowym domyślnym układem dla świeżych instalacji z tym samym kubełkiem proporcji.
+Plik wyeksportowany na urządzeniu docelowym może zostać umieszczony w `app/src/main/assets/` jako `default_layout.json` dla 20:9, `DeskClock-layout-4-3.json` dla 4:3 albo `DeskClock-layout-inne.json` dla pozostałych proporcji. Aplikacja wybiera właściwy plik dla świeżej instalacji i po użyciu polecenia **Domyślny**.
 
 ## Radio internetowe
 
@@ -38,7 +49,7 @@ Panel radia przewija się w całości razem z tytułem, adresem sterowania, kode
 - Dotknij kafelka stacji, aby rozpocząć lub zatrzymać jej odtwarzanie.
 - Przytrzymaj kafelek i przeciągnij go na inny, aby zmienić kolejność.
 - Mały **✕** na kafelku usuwa stację po potwierdzeniu.
-- **Dodaj nową → Wyszukaj w katalogu** wyszukuje stację w Radio Browser. Po wybraniu stacji DeskClock pokazuje dostępne streamy; wybierz ten, który ma zostać sprawdzony i zapisany.
+- **Dodaj nową → Wyszukaj w katalogu** wyszukuje stację w Radio Browser także po krótkiej części nazwy, np. „Eska”. Po wybraniu stacji DeskClock pokazuje dostępne streamy; wybierz ten, który ma zostać sprawdzony i zapisany.
 - **Dodaj nową → Wpisz stację ręcznie** pozwala podać nazwę i adres HTTP/HTTPS.
 
 ## Sterowanie radiem przez WWW
@@ -57,7 +68,7 @@ Aplikacja i strona WWW korzystają z jednej wspólnej kolejności stacji.
 
 ## Pogoda, efekty i jasność
 
-Pogoda jest pobierana z Open‑Meteo zgodnie z lokalizacją, modelem i interwałem wybranym w Ustawieniach. Ostrzeżenia IMGW korzystają z ustawionej lokalizacji TERYT i źródła danych IMGW‑PIB.
+Pogoda jest pobierana z Open‑Meteo co 15 minut, zgodnie z lokalizacją i modelem wybranym w Ustawieniach. Godzina obok ikony odświeżania na ekranie głównym oznacza czas ostatniego udanego pobrania pogody. Ostrzeżenia IMGW korzystają z ustawionej lokalizacji TERYT i źródła danych IMGW‑PIB.
 
 W **Ustawienia → Efekty** można niezależnie włączyć błyski burzy:
 
@@ -70,10 +81,10 @@ Pozostałe elementy burzy i logika rozpoznawania pogody nie zmieniają się.
 
 W **Ustawienia → Aktualizacje** wybierz kanał:
 
-- **Stable** — sprawdzanie przy każdym udanym odświeżeniu pogody (standardowo co 15 minut),
-- **Beta** — sprawdzanie co 5 minut.
+- **Stable** — sprawdzanie przy `n=3`, czyli co 15 minut,
+- **Beta** — sprawdzanie w każdym cyklu, czyli co 5 minut.
 
-Aktualizację można także sprawdzić ręcznie. APK jest pobierane z publicznego repozytorium wydań, a przed uruchomieniem instalatora aplikacja weryfikuje sumę SHA‑256.
+Sprawdzanie automatyczne i ręczne pobiera tylko mały plik z informacją o wersji. APK nie jest pobierane w tle — pobieranie rozpoczyna się dopiero po dotknięciu opcji instalacji i potwierdzeniu przez użytkownika. Przed uruchomieniem instalatora aplikacja weryfikuje sumę SHA‑256.
 
 ## Instrukcja i „Co nowego”
 
