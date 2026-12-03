@@ -1,8 +1,8 @@
 {
-  "versionCode": 500047,
-  "versionName": "4.2.47",
-  "url": "https://raw.githubusercontent.com/panZaba/DeskClock-releases/main/beta/DeskClock-500047.apk",
-  "sha256": "cd71add210d72efc8d3f4875941f78c0ccac90c8d65c7ae6165a857ad558fc65",
+  "versionCode": 500049,
+  "versionName": "4.2.49",
+  "url": "https://raw.githubusercontent.com/panZaba/DeskClock-releases/main/beta/DeskClock-500049.apk",
+  "sha256": "b625ddd730e6045dfe4ce413ceb8e5b8ccc2bd138bb4f80da812ca6add48ecc2",
   "changelog": "Add files via upload",
   "channel": "beta"
 }
