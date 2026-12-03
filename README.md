@@ -1,132 +1,72 @@
-DeskClock
-Zegar biurkowy z pogodą dla starych tabletów, które nie chciały umrzeć.
+# DeskClock
 
-Android 4.4+ | Kotlin | Pogoda: Open-Meteo | Aktualizacje OTA (beta / stable) | PL / EN
-----------------------------
-Co to jest
+Zegar biurkowy z pogodą i radiem internetowym dla Androida, zrobiony z myślą o starym tablecie, który ma jeszcze posłużyć na biurku.
 
-DeskClock zamienia tablet w pełnoekranowy zegar z pogodą: duże cyfry, data, najbliższe wydarzenie z kalendarza, aktualna temperatura, prognoza, ciśnienie i animowane efekty pogodowe w tle. Całość działa bez Google Play i jest przystosowana do pracy 24 godziny na dobę.
+![DeskClock](DescClock.jpeg)
 
-----------------------------
+Projekt hobbystyczny, tworzony dla siebie i znajomych. Większość kodu powstała w rozmowach z AI. Nie jest to produkt komercyjny.
 
-Najważniejsze funkcje
+## Pobieranie
 
--Elastyczny układ (edytor WYSIWYG)
+APK, instrukcja obsługi i lista zmian są w publicznym repozytorium wydań:
+**https://github.com/panZaba/DeskClock-releases**
 
--Każdy element ekranu to prostokąt, który ustawiasz samodzielnie na żywym podglądzie z prawdziwymi danymi:
+Aplikacja ma dwa kanały aktualizacji: stabilny i beta. Sprawdza, czy jest nowa wersja, a plik APK pobiera dopiero po kliknięciu użytkownika. Przed instalacją weryfikuje jego sumę SHA-256.
 
--przeciąganie i zmiana rozmiaru uchwytami w rogach,
+## Co potrafi
 
--włączanie i wyłączanie elementów,
+- zegar, pogoda i wydarzenia z kalendarza
+- efekty pogodowe, w tym burza, którą można osobno wyłączyć w dzień i w nocy
+- ostrzeżenia meteorologiczne IMGW
+- radio internetowe z katalogiem stacji, sterowane z telefonu przez przeglądarkę (adres `IP:port`, kod QR)
+- edytor układu WYSIWYG: przesuwanie i skalowanie pól na ekranie, automatyczna kopia poprzedniego układu przy każdym zapisie
+- eksport i import układu, osobno dla proporcji ekranu 4:3, 20:9 i innych
+- instrukcja przy pierwszym uruchomieniu i okno „Co nowego" po każdej aktualizacji
 
--warstwy (na wierzch / pod spód),
+Minimalna wersja Androida: 4.4 (API 19). Najlepiej sprawdzone na Androidzie 7.1.2 (tablet) i na nowszych (telefon).
 
--przyciąganie do krawędzi innych elementów, brzegów ekranu i osi środka (elementy mogą się nakładać),
+## Uprawnienia
 
--wyrównanie tekstu: lewo / środek / prawo oraz góra / środek / dół,
+| Uprawnienie | Po co |
+|---|---|
+| Internet, stan sieci | pogoda, ostrzeżenia, katalog stacji, sprawdzanie aktualizacji |
+| Wi-Fi (stan, zmiana) | nazwa sieci na ekranie, ponowne połączenie po utracie Wi-Fi (Android 4.4–9) |
+| Lokalizacja | pogoda w trybie „automatycznie", odczyt nazwy Wi-Fi |
+| Kalendarz (odczyt), ustawienia synchronizacji | wydarzenia na ekranie, odświeżenie synchronizacji |
+| Instalowanie aplikacji | aktualizacje OTA, po kliknięciu użytkownika |
+| Autostart | powrót zegara po restarcie urządzenia |
+| Blokada usypiania | stabilne Wi-Fi podczas grania radia |
+| Bluetooth | obecnie tylko diagnostyka (sprawdzenie BLE) |
 
--cofnij, przywróć domyślny układ, zapisz, anuluj.
+Aplikacja nie prosi o dostęp do mikrofonu, aparatu, kontaktów ani zdjęć.
 
--Tekst zawsze dopasowuje się do swojego prostokąta, więc nie ma suwaków rozmiarów w procentach.
+## Sterowanie radiem przez WWW
 
--Elementy układu: zegar, data, linia kalendarza, max/min, prognoza, temperatura bieżąca, Wi-Fi + czas aktualizacji, ciśnienie, duża ikona pogody.
+Gdy opcja jest włączona, aplikacja udostępnia w sieci lokalnej prostą stronę sterowania radiem. **Strona nie ma PIN-u**, więc każdy w tej samej sieci Wi-Fi może zmienić stację. Opcję wyłączysz w ustawieniach („Sterowanie radiem z sieci"). Nie używaj jej w sieciach, którym nie ufasz.
 
--Edytor otwiera się wyłącznie z Ustawień, więc nie da się go uruchomić przypadkiem przy wycieraniu ekranu.
+## Źródła danych
 
-----------------------------
+- **Open-Meteo** – pogoda ([open-meteo.com](https://open-meteo.com), licencja danych CC BY 4.0)
+- **IMGW-PIB** – ostrzeżenia meteorologiczne ([danepubliczne.imgw.pl](https://danepubliczne.imgw.pl)). Dane są bezpłatne do użytku prywatnego, użycie komercyjne wymaga umowy z IMGW-PIB. Źródło należy zawsze wskazywać.
+- **Radio Browser** – katalog stacji radiowych ([radio-browser.info](https://www.radio-browser.info))
+- **GitHub** – informacja o wersji, instrukcja i lista zmian
 
-Pogoda
+Dla czcionki STIX obowiązuje licencja SIL OFL, jej tekst jest w `app/src/main/assets/licenses/`.
 
--Dane z Open-Meteo (licencja CC BY 4.0), bez klucza API.
+## Uwagi
 
--Model pogodowy: automatyczny, ECMWF albo ICON.
+- Aplikacja jest udostępniana w stanie „tak jak jest", bez gwarancji.
+- **Autor nie odpowiada za wypalone ekrany AMOLED.** Stały, jasny obraz przez całą dobę może uszkodzić taki ekran.
+- Zasilanie tabletu na stałe i wyjmowanie baterii to osobiste rozwiązanie autora. Robisz to na własną odpowiedzialność.
 
--Lokalizacja: wybrane miasto, automatyczna (Wi-Fi / sieć) albo współrzędne ręcznie.
+## Budowanie
 
--Prognoza na 0-3 dni (0 ukrywa element).
+Projekt buduje się przez GitHub Actions (`.github/workflows/build.yml`) z podpisem z sekretów repozytorium (`KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD`, `RELEASES_TOKEN`). Własny build wymaga własnego klucza podpisującego i podmiany odcisku certyfikatu `EXPECTED_CERT_SHA256` w `build.yml`.
 
--Skala kolorów temperatury od fioletowego mrozu po czerwony upał.
+## Podziękowania ;)
 
-----------------------------
+Jeżeli Ci się podobało, to zapraszam tutaj: [buycoffee.to](https://buycoffee.to/panzaba) ale bez ciśnienia. Możesz też kupić kwiatki żonie, albo czekoladę dziecku, też będzie ok ;)
 
-Wygląd
+## Licencja
 
--Font globalny: DeskClock Thin (domyślny), systemowe Light / Regular / Medium / Condensed / Serif / Monospace oraz dołączone STIX Elegant / Display Bold / Italic. Cyfry zegara mają stałą szerokość, więc zegar nie "skacze".
-
--Tło: czarne, jednolity kolor, ręczny gradient, gradient zależny od pory dnia albo własny obraz (z rozmyciem i przyciemnieniem).
-
--Duża ikona pogody: zestaw Photo lub Classic, z regulacją krycia i przyciemnienia.
-
--Efekty pogodowe: deszcz, śnieg, deszcz ze śniegiem, burza, chmury, słońce, mgła, gwiazdy (w nocy), z regulacją intensywności.
-
--Obrys tekstu, margines od krawędzi ekranu, omijanie otworu kamery.
-
--Ochrona przed wypalaniem: co 2 minuty lekko przesuwa treść.
-
-----------------------------
-
-Obsługa
-
--Gest na zegarze	Akcja
-
--Krótkie dotknięcie	Odświeżenie danych pogodowych
-
--Długie przytrzymanie	Ustawienia
-
--Jasność i noc
-
--Czujnik światła, harmonogram, ograniczenie jasności w nocy i dodatkowe przyciemnienie.
-
-----------------------------
-
-Kalendarz
-
--Pokazuje wydarzenia z kalendarzy Google zsynchronizowanych z urządzeniem. Możesz wybrać, które kalendarze mają być widoczne.
-
-----------------------------
-
-Odporność na awarie
-
--start po uruchomieniu urządzenia, tryb ekranu głównego (launcher),
-
--codzienny restart aplikacji o wybranej godzinie, restart po awarii,
-
--automatyczne ponawianie połączenia z Wi-Fi,
-
--diagnostyka sprzętu, czujników i błędów połączenia.
-
--Aktualizacje OTA (bez Google Play)
-
--Aplikacja aktualizuje się z publicznego repozytorium wydań, a użytkownik tylko potwierdza instalację w systemowym oknie.
-
--Aplikacja sprawdza aktualizacje raz dziennie i na przycisk w Ustawieniach. Na zegarze pojawia się tylko mała plakietka informacyjna. Pobranie i instalację uruchamia się wyłącznie z Ustawień.
-
--Przed instalacją aplikacja weryfikuje sumę SHA-256 pobranego pliku.
-
--Dla Androida 4.4 aplikacja zawiera własne zaufane certyfikaty główne do połączeń z GitHubem.
-
--Android zainstaluje aktualizację tylko wtedy, gdy jest podpisana tym samym kluczem. Klucz podpisu należy trzymać w bezpiecznej kopii zapasowej.
-
-----------------------------
-
-Instalacja
-
--Pobierz APK z repozytorium wydań: DeskClock-releases, folder stable (lub beta do testów).
-
--Zezwól na instalowanie z nieznanych źródeł (Android 4.4: "Nieznane źródła", Android 8+: zgoda dla przeglądarki albo menedżera plików).
-
--Zainstaluj. Kolejne aktualizacje: Ustawienia, sekcja aktualizacji, "Sprawdź aktualizacje".
-
--Nowsze telefony (np. Pixel) mogą pokazać ostrzeżenie Google Play Protect o aplikacji od nieznanego dewelopera. To normalne przy instalacji spoza Sklepu Play.
-
-----------------------------
-
-Licencje i źródła danych
-
--Dane pogodowe: Open-Meteo.com, licencja CC BY 4.0.
-
--Fonty STIX dołączone do aplikacji na wolnej licencji (OFL).
-
--Obrazy i ikony zostały wygenerowane przy pomocy Microsoft Copilot.
-
-(c) 2026 msoltysiak
+[MIT](LICENSE)
