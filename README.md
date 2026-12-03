@@ -2,7 +2,7 @@
 
 Zegar biurkowy z pogodą i radiem internetowym dla Androida, zrobiony z myślą o starym tablecie, który ma jeszcze posłużyć na biurku.
 
-![DeskClock](DescClock.jpeg)
+![DeskClock](DeskClock.png)
 
 Projekt hobbystyczny, tworzony dla siebie i znajomych. Większość kodu powstała w rozmowach z AI. Nie jest to produkt komercyjny.
 
