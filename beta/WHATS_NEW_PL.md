@@ -1,6 +1,15 @@
 # DeskClock — co nowego
 
-## 4.1.x — bieżąca paczka
+## 4.2.x — ramka na zdjęcia, Bluetooth, nowy katalog stacji
+
+- **Cyfrowa ramka na zdjęcia.** Tło „Zdjęcia (ramka)” pokazuje zbiór zdjęć zamiast jednego obrazu. Zdjęcia dodasz kilka naraz, usuniesz zaznaczone, ustawisz zmianę co 3, 5, 10, 15 lub 30 minut i kolejność: wg nazwy, wg daty zdjęcia (EXIF) albo losowo. Dotychczasowe zdjęcie tła trafiło do zbioru automatycznie. Zdjęcia z telefonu nie są już obrócone.
+- **Bluetooth w panelu radia i na stronie WWW** (Android do 11, np. tablet z Androidem 7): włączanie/wyłączanie Bluetooth i wybór sparowanego głośnika.
+- **Nowy katalog stacji.** „Z katalogu” od razu pokazuje listę polskich stacji, a każda litera filtruje ją po fragmencie nazwy („rock” znajdzie i „Radio Rock”, i „Rock Radio”). Od 3 znaków dochodzą wyniki z całego świata; jest też przycisk **Szukaj w całym katalogu**.
+- **Usuwanie stacji ze strony WWW** — przycisk **×** przy stacji.
+- Na górze Ustawień pojawiła się pozycja **Podziękowania** z linkiem do buycoffee.to — całkowicie dobrowolnie.
+- Pełna informacja o źródle danych IMGW-PIB w szczegółach ostrzeżenia, w Ustawieniach → Ostrzeżenia IMGW i w „O aplikacji”.
+
+## 4.1.x — poprzednia paczka
 
 - Panel radia przewija teraz całą zawartość razem z nagłówkiem; przycisk ✕ pozostaje nieruchomy.
 - Stacje można układać metodą przeciągnij i upuść w aplikacji oraz przeciąganiem lub przyciskami ↑/↓ w panelu WWW. Oba interfejsy używają jednej kolejności.
