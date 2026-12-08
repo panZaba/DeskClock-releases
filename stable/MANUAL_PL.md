@@ -49,7 +49,8 @@ Panel radia przewija się w całości razem z tytułem, adresem sterowania, kode
 - Dotknij kafelka stacji, aby rozpocząć lub zatrzymać jej odtwarzanie.
 - Przytrzymaj kafelek i przeciągnij go na inny, aby zmienić kolejność.
 - Mały **✕** na kafelku usuwa stację po potwierdzeniu.
-- **Dodaj nową → Wyszukaj w katalogu** wyszukuje stację w Radio Browser także po krótkiej części nazwy, np. „Eska”. Po wybraniu stacji DeskClock pokazuje dostępne streamy; wybierz ten, który ma zostać sprawdzony i zapisany.
+- **Dodaj nową → Wyszukaj w katalogu** od razu pokazuje listę polskich stacji z katalogu Radio Browser (zapamiętaną w tablecie, odświeżaną co 7 dni). Każda wpisana litera filtruje nazwy po fragmencie — „rock” znajdzie „Radio Rock” i „Rock Radio”; wielkość liter i polskie znaki nie mają znaczenia. Od 3 znaków, po krótkiej pauzie, dochodzi sekcja **Cały świat**; przycisk **Szukaj w całym katalogu** wymusza to wyszukiwanie. Stacja z kilkoma streamami ma ich liczbę w nawiasie — wybierz jeden.
+- Przycisk **Bluetooth** w nagłówku panelu (tylko Android do 11) włącza i wyłącza Bluetooth oraz łączy wybrany, wcześniej sparowany głośnik. Parowanie nowego urządzenia robi się w ustawieniach Androida.
 - **Dodaj nową → Wpisz stację ręcznie** pozwala podać nazwę i adres HTTP/HTTPS.
 
 ## Sterowanie radiem przez WWW
@@ -61,7 +62,9 @@ Strona WWW pozwala:
 - uruchamiać i zatrzymywać stacje,
 - regulować głośność,
 - zmieniać kolejność przeciąganiem albo przyciskami ↑/↓,
-- wyszukiwać stacje, wyświetlać listę streamów i dodawać wybrany stream,
+- usuwać stacje przyciskiem **×** (po potwierdzeniu; grająca stacja zostaje zatrzymana),
+- przeglądać katalog stacji z filtrem po fragmencie nazwy, szukać na całym świecie i dodawać wybrany stream,
+- sterować Bluetooth tabletu: włączać/wyłączać i wybierać głośnik (przycisk **Bluetooth**, widoczny tylko na Androidzie do 11),
 - dodawać stację przez ręczny URL.
 
 Aplikacja i strona WWW korzystają z jednej wspólnej kolejności stacji.
@@ -69,6 +72,12 @@ Aplikacja i strona WWW korzystają z jednej wspólnej kolejności stacji.
 ## Pogoda, efekty i jasność
 
 Pogoda jest pobierana z Open‑Meteo co 15 minut, zgodnie z lokalizacją i modelem wybranym w Ustawieniach. Godzina obok ikony odświeżania na ekranie głównym oznacza czas ostatniego udanego pobrania pogody. Ostrzeżenia IMGW korzystają z ustawionej lokalizacji TERYT i źródła danych IMGW‑PIB.
+
+Źródłem pochodzenia danych jest Instytut Meteorologii i Gospodarki Wodnej – Państwowy Instytut Badawczy. Dane Instytutu Meteorologii i Gospodarki Wodnej – Państwowego Instytutu Badawczego zostały przetworzone.
+
+### Ramka na zdjęcia
+
+W **Ustawienia → Tło** wybierz rodzaj tła **Zdjęcia (ramka)**. **Zdjęcia w ramce…** otwiera zbiór: **Dodaj zdjęcia** pozwala zaznaczyć kilka zdjęć naraz, dotknięcie miniatury zaznacza ją do usunięcia. Aplikacja zapisuje pomniejszone kopie (do 1920 px, maks. 300 zdjęć); oryginały w galerii zostają nietknięte. Ustaw **Zmiana zdjęcia co** (3–30 min) i **Kolejność zdjęć** (wg nazwy, wg daty zdjęcia z EXIF, losowo). Maska przyciemnienia, rozmycie i dopasowanie działają dla każdego zdjęcia. Pusty zbiór to czarne tło z napisem „Dodaj zdjęcia”.
 
 W **Ustawienia → Efekty** można niezależnie włączyć błyski burzy:
 
