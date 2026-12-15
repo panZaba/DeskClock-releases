@@ -11,248 +11,252 @@
 <meta property="og:image" content="https://raw.githubusercontent.com/panZaba/DeskClock_Build/main/DeskClock.png">
 <meta property="og:type" content="website">
 <style>
-  :root {
-    --bg: #0b1220;
-    --bg2: #111a2e;
-    --card: #152038;
-    --line: #22304f;
-    --text: #e8eefc;
-    --muted: #9fb0d0;
-    --accent: #4da3ff;
-    --accent2: #7cc4ff;
-    --coffee: #ffb84d;
-    --radius: 16px;
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    margin: 0;
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    background: radial-gradient(1200px 600px at 70% -10%, #1b2c52 0%, transparent 60%), var(--bg);
-    color: var(--text);
-    line-height: 1.6;
-  }
-  a { color: var(--accent2); }
-  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
-
-  /* Nagłówek */
-  header { padding: 18px 0; }
-  .nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-  .logo { font-weight: 800; letter-spacing: .08em; font-size: 1.15rem; color: var(--text); text-decoration: none; }
-  .logo span { color: var(--accent); }
-  .nav-links { display: flex; gap: 18px; flex-wrap: wrap; }
-  .nav-links a { color: var(--muted); text-decoration: none; font-size: .95rem; }
-  .nav-links a:hover, .nav-links a:focus-visible { color: var(--text); }
-
-  /* Hero */
-  .hero { display: grid; grid-template-columns: 1.05fr 1fr; gap: 40px; align-items: center; padding: 40px 0 56px; }
-  .hero h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); line-height: 1.1; margin: 0 0 14px; }
-  .hero h1 em { font-style: normal; color: var(--accent); }
-  .lead { font-size: 1.15rem; color: var(--muted); margin: 0 0 26px; }
-  .cta { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
-  .btn {
-    display: inline-flex; align-items: center; gap: 10px;
-    padding: 14px 22px; border-radius: 12px; font-weight: 700; font-size: 1.05rem;
-    text-decoration: none; border: 1px solid transparent; transition: transform .12s, background .12s;
-  }
-  .btn:hover { transform: translateY(-1px); }
-  .btn:focus-visible { outline: 3px solid var(--accent2); outline-offset: 3px; }
-  .btn-primary { background: var(--accent); color: #06101f; }
-  .btn-primary:hover { background: var(--accent2); }
-  .btn-ghost { border-color: var(--line); color: var(--text); background: rgba(255,255,255,.03); }
-  .btn-coffee { background: var(--coffee); color: #1d1200; }
-  .version { margin-top: 12px; font-size: .9rem; color: var(--muted); min-height: 1.4em; }
-  .hero-img {
-    width: 100%; height: auto; display: block; border-radius: var(--radius);
-    border: 1px solid var(--line); box-shadow: 0 30px 80px rgba(0,0,0,.45);
-  }
-
-  /* Sekcje */
-  section { padding: 56px 0; border-top: 1px solid var(--line); }
-  h2 { font-size: clamp(1.6rem, 3.2vw, 2.1rem); margin: 0 0 10px; }
-  .sub { color: var(--muted); margin: 0 0 30px; max-width: 680px; }
-
-  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
-  .card .ico { font-size: 1.7rem; line-height: 1; margin-bottom: 10px; }
-  .card h3 { margin: 0 0 6px; font-size: 1.08rem; }
-  .card p { margin: 0; color: var(--muted); font-size: .96rem; }
-
-  ol.steps { counter-reset: s; list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
-  ol.steps li {
-    counter-increment: s; position: relative; padding: 16px 18px 16px 62px;
-    background: var(--card); border: 1px solid var(--line); border-radius: 12px;
-  }
-  ol.steps li::before {
-    content: counter(s); position: absolute; left: 16px; top: 14px;
-    width: 32px; height: 32px; border-radius: 50%; background: var(--accent); color: #06101f;
-    font-weight: 800; display: grid; place-items: center;
-  }
-  ol.steps li strong { color: var(--text); }
-  ol.steps li span { color: var(--muted); }
-
-  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-  ul.clean { margin: 0; padding-left: 20px; color: var(--muted); }
-  ul.clean li { margin: 4px 0; }
-
-  .coffee-box {
-    background: linear-gradient(135deg, #2a1d06, #1a1408); border: 1px solid #5a4314;
-    border-radius: var(--radius); padding: 32px; text-align: center;
-  }
-  .coffee-box p { color: #e9d6b0; max-width: 620px; margin: 0 auto 22px; }
-
-  footer { padding: 32px 0 48px; color: var(--muted); font-size: .9rem; border-top: 1px solid var(--line); }
-  footer .links { display: flex; flex-wrap: wrap; gap: 18px; margin-bottom: 10px; }
-
-  @media (max-width: 860px) {
-    .hero { grid-template-columns: 1fr; padding-top: 16px; }
-    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .two { grid-template-columns: 1fr; }
-  }
-  @media (max-width: 540px) {
-    .grid { grid-template-columns: 1fr; }
-    .nav-links { gap: 12px; }
-    .btn { width: 100%; justify-content: center; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    .btn { transition: none; }
-  }
+ :root {
+ --bg: #0b1220;
+ --bg2: #111a2e;
+ --card: #152038;
+ --line: #22304f;
+ --text: #e8eefc;
+ --muted: #9fb0d0;
+ --accent: #4da3ff;
+ --accent2: #7cc4ff;
+ --coffee: #ffb84d;
+ --radius: 16px;
+ }
+ * { box-sizing: border-box; }
+ html { scroll-behavior: smooth; }
+ body {
+ margin: 0;
+ font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+ background: radial-gradient(1200px 600px at 70% -10%, #1b2c52 0%, transparent 60%), var(--bg);
+ color: var(--text);
+ line-height: 1.6;
+ }
+ a { color: var(--accent2); }
+ .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+ /* Nagłówek */
+ header { padding: 18px 0; }
+ .nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+ .logo { font-weight: 800; letter-spacing: .08em; font-size: 1.15rem; color: var(--text); text-decoration: none; }
+ .logo span { color: var(--accent); }
+ .nav-links { display: flex; gap: 18px; flex-wrap: wrap; }
+ .nav-links a { color: var(--muted); text-decoration: none; font-size: .95rem; }
+ .nav-links a:hover, .nav-links a:focus-visible { color: var(--text); }
+ /* Hero */
+ .hero { display: grid; grid-template-columns: 1.05fr 1fr; gap: 40px; align-items: center; padding: 40px 0 56px; }
+ .hero h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); line-height: 1.1; margin: 0 0 14px; }
+ .hero h1 em { font-style: normal; color: var(--accent); }
+ .lead { font-size: 1.15rem; color: var(--muted); margin: 0 0 26px; }
+ .cta { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+ .btn {
+ display: inline-flex; align-items: center; gap: 10px;
+ padding: 14px 22px; border-radius: 12px; font-weight: 700; font-size: 1.05rem;
+ text-decoration: none; border: 1px solid transparent; transition: transform .12s, background .12s;
+ }
+ .btn:hover { transform: translateY(-1px); }
+ .btn:focus-visible { outline: 3px solid var(--accent2); outline-offset: 3px; }
+ .btn-primary { background: var(--accent); color: #06101f; }
+ .btn-primary:hover { background: var(--accent2); }
+ .btn-ghost { border-color: var(--line); color: var(--text); background: rgba(255,255,255,.03); }
+ .btn-coffee { background: var(--coffee); color: #1d1200; }
+ .version { margin-top: 12px; font-size: .9rem; color: var(--muted); min-height: 1.4em; }
+ .hero-img {
+ width: 100%; height: auto; display: block; border-radius: var(--radius);
+ border: 1px solid var(--line); box-shadow: 0 30px 80px rgba(0,0,0,.45);
+ }
+ /* Sekcje */
+ section { padding: 56px 0; border-top: 1px solid var(--line); }
+ h2 { font-size: clamp(1.6rem, 3.2vw, 2.1rem); margin: 0 0 10px; }
+ .sub { color: var(--muted); margin: 0 0 30px; max-width: 680px; }
+ .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+ .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+ .card .ico { font-size: 1.7rem; line-height: 1; margin-bottom: 10px; }
+ .card h3 { margin: 0 0 6px; font-size: 1.08rem; }
+ .card p { margin: 0; color: var(--muted); font-size: .96rem; }
+ ol.steps { counter-reset: s; list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+ ol.steps li {
+ counter-increment: s; position: relative; padding: 16px 18px 16px 62px;
+ background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+ }
+ ol.steps li::before {
+ content: counter(s); position: absolute; left: 16px; top: 14px;
+ width: 32px; height: 32px; border-radius: 50%; background: var(--accent); color: #06101f;
+ font-weight: 800; display: grid; place-items: center;
+ }
+ ol.steps li strong { color: var(--text); }
+ ol.steps li span { color: var(--muted); }
+ .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+ ul.clean { margin: 0; padding-left: 20px; color: var(--muted); }
+ ul.clean li { margin: 4px 0; }
+ .help-box { display: grid; grid-template-columns: 1.2fr 1fr; gap: 24px; align-items: center; }
+ .coffee-box {
+ background: linear-gradient(135deg, #2a1d06, #1a1408); border: 1px solid #5a4314;
+ border-radius: var(--radius); padding: 32px; text-align: center;
+ }
+ .coffee-box p { color: #e9d6b0; max-width: 620px; margin: 0 auto 22px; }
+ footer { padding: 32px 0 48px; color: var(--muted); font-size: .9rem; border-top: 1px solid var(--line); }
+ footer .links { display: flex; flex-wrap: wrap; gap: 18px; margin-bottom: 10px; }
+ @media (max-width: 860px) {
+ .hero { grid-template-columns: 1fr; padding-top: 16px; }
+ .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+ .two, .help-box { grid-template-columns: 1fr; }
+ }
+ @media (max-width: 540px) {
+ .grid { grid-template-columns: 1fr; }
+ .nav-links { gap: 12px; }
+ .btn { width: 100%; justify-content: center; }
+ }
+ @media (prefers-reduced-motion: reduce) {
+ html { scroll-behavior: auto; }
+ .btn { transition: none; }
+ }
 </style>
 </head>
 <body>
-
 <header>
-  <div class="wrap nav">
-    <a class="logo" href="#">DESK<span>CLOCK</span></a>
-    <nav class="nav-links" aria-label="Menu">
-      <a href="#funkcje">Funkcje</a>
-      <a href="#instalacja">Instalacja</a>
-      <a href="#uczciwie">Uczciwie</a>
-      <a href="#kawa">Kawa ☕</a>
-    </nav>
-  </div>
+ <div class="wrap nav">
+ <a class="logo" href="#">DESK<span>CLOCK</span></a>
+ <nav class="nav-links" aria-label="Menu">
+ <a href="#funkcje">Funkcje</a>
+ <a href="#instalacja">Instalacja</a>
+ <a href="#uczciwie">Uczciwie</a>
+ <a href="#pomoc">Pomoc</a>
+ <a href="#kawa">Kawa ☕</a>
+ </nav>
+ </div>
 </header>
-
 <main>
-  <div class="wrap hero">
-    <div>
-      <h1>Drugie życie <em>starego tabletu</em></h1>
-      <p class="lead">Masz stary tablet w szufladzie? DeskClock zamieni go w zegar biurkowy z pogodą, kalendarzem i radiem internetowym. Za darmo, bez reklam i bez zakładania kont.</p>
-      <div class="cta">
-        <a id="downloadBtn" class="btn btn-primary" href="https://github.com/panZaba/DeskClock-releases/tree/main/stable">⬇ Pobierz DeskClock</a>
-        <a class="btn btn-ghost" href="#instalacja">Jak zainstalować?</a>
-      </div>
-      <div id="versionInfo" class="version" aria-live="polite">Najnowsza stabilna wersja · Android 4.4 i nowszy</div>
-    </div>
-    <div>
-      <img class="hero-img"
-           src="https://raw.githubusercontent.com/panZaba/DeskClock_Build/main/DeskClock.png"
-           onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/panZaba/DeskClock_Build/main/DescClock.jpeg';"
-           alt="Tablet w drewnianej podstawce na biurku z DeskClockiem: godzina, pogoda, temperatura i wydarzenie z kalendarza"
-           width="880" height="587">
-    </div>
-  </div>
-
-  <section id="funkcje">
-    <div class="wrap">
-      <h2>Co potrafi</h2>
-      <p class="sub">Najważniejsze rzeczy na jednym ekranie, czytelne z drugiego końca pokoju.</p>
-      <div class="grid">
-        <div class="card"><div class="ico">🕒</div><h3>Zegar i kalendarz</h3><p>Duży zegar, data i dzisiejsze wydarzenia z kalendarza Twojego konta.</p></div>
-        <div class="card"><div class="ico">🌦️</div><h3>Pogoda i ostrzeżenia</h3><p>Prognoza, efekty pogodowe (deszcz, śnieg, burza, mgła) i ostrzeżenia IMGW.</p></div>
-        <div class="card"><div class="ico">📻</div><h3>Radio internetowe</h3><p>Katalog stacji z całego świata. Gra dalej, nawet kiedy ktoś do Ciebie dzwoni.</p></div>
-        <div class="card"><div class="ico">📱</div><h3>Sterowanie z telefonu</h3><p>Zeskanuj kod QR i steruj radiem przez przeglądarkę, także głośnikiem Bluetooth.</p></div>
-        <div class="card"><div class="ico">🖼️</div><h3>Ramka na zdjęcia</h3><p>Twoje zdjęcia w tle, bez dostępu do całej galerii.</p></div>
-        <div class="card"><div class="ico">🎛️</div><h3>Edytor układu</h3><p>Przesuwasz i skalujesz elementy palcem. Układ można wyeksportować i zaimportować.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="instalacja">
-    <div class="wrap">
-      <h2>Instalacja w 4 krokach</h2>
-      <p class="sub">Aplikacji nie ma w Sklepie Play, instalujesz ją z pliku APK.</p>
-      <ol class="steps">
-        <li><strong>Otwórz tę stronę na tablecie</strong> <span>– na urządzeniu, na którym DeskClock ma działać. Kopiowanie pliku z telefonu bywa kłopotliwe.</span></li>
-        <li><strong>Kliknij „Pobierz DeskClock”</strong> <span>– zawsze dostaniesz najnowszą stabilną wersję.</span></li>
-        <li><strong>Otwórz pobrany plik</strong> <span>– jeśli Android zapyta, zezwól przeglądarce na instalowanie aplikacji z nieznanych źródeł.</span></li>
-        <li><strong>Uruchom i ustaw</strong> <span>– do ustawień wejdziesz, przytrzymując godzinę na ekranie.</span></li>
-      </ol>
-      <p class="sub" style="margin-top:20px">Kolejne wersje aplikacja pokaże sama i zainstaluje je dopiero po Twoim kliknięciu. Przed instalacją sprawdza sumę kontrolną pliku.</p>
-    </div>
-  </section>
-
-  <section id="uczciwie">
-    <div class="wrap">
-      <h2>Zanim zaufasz randomowi z internetu</h2>
-      <p class="sub">Projekt hobbystyczny, udostępniony „tak jak jest”. Kod źródłowy jest publiczny.</p>
-      <div class="two">
-        <div class="card">
-          <h3>Uprawnienia</h3>
-          <ul class="clean">
-            <li>Internet – pogoda, radio, aktualizacje</li>
-            <li>Lokalizacja – pogoda dla Twojej okolicy</li>
-            <li>Kalendarz (tylko odczyt) – wydarzenia na ekranie</li>
-            <li>Instalowanie aplikacji – aktualizacje po kliknięciu</li>
-            <li>Autostart – zegar wraca po restarcie</li>
-          </ul>
-          <p style="margin-top:10px">Bez mikrofonu, aparatu i kontaktów. Aplikacja nie zbiera żadnych danych o użytkownikach.</p>
-        </div>
-        <div class="card">
-          <h3>Dobrze wiedzieć</h3>
-          <ul class="clean">
-            <li>Strona sterowania radiem nie ma PIN-u. Każdy w Twoim Wi-Fi może zmienić stację, ale da się ją wyłączyć.</li>
-            <li>Ekrany AMOLED mogą się wypalać przy stałym obrazie.</li>
-            <li>Stała praca na zasilaniu i stara bateria to Twoja decyzja i Twoje ryzyko.</li>
-            <li>Minimum: Android 4.4. Najlepiej sprawdzony na 7.1.</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="kawa">
-    <div class="wrap">
-      <div class="coffee-box">
-        <h2>☕ Podoba Ci się DeskClock?</h2>
-        <p>DeskClock jest darmowy i taki pozostanie. Jeśli Twój stary tablet znowu się do czegoś przydał i masz ochotę postawić autorowi kawę, będzie mi bardzo miło. To oczywiście żaden obowiązek.</p>
-        <a class="btn btn-coffee" href="https://buycoffee.to/panzaba" target="_blank" rel="noopener">☕ Postaw kawę</a>
-      </div>
-    </div>
-  </section>
+ <div class="wrap hero">
+ <div>
+ <h1>Drugie życie <em>starego tabletu</em></h1>
+ <p class="lead">Masz stary tablet w szufladzie? DeskClock zamieni go w zegar biurkowy z pogodą, kalendarzem i radiem internetowym. Za darmo, bez reklam i bez zakładania kont.</p>
+ <div class="cta">
+ <a id="downloadBtn" class="btn btn-primary" href="https://github.com/panZaba/DeskClock-releases/tree/main/stable">⬇ Pobierz DeskClock</a>
+ <a class="btn btn-ghost" href="#instalacja">Jak zainstalować?</a>
+ </div>
+ <div id="versionInfo" class="version" aria-live="polite">Najnowsza stabilna wersja · Android 4.4 i nowszy</div>
+ </div>
+ <div>
+ <img class="hero-img"
+ src="https://raw.githubusercontent.com/panZaba/DeskClock_Build/main/DeskClock.png"
+ onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/panZaba/DeskClock_Build/main/DescClock.jpeg';"
+ alt="Tablet w drewnianej podstawce na biurku z DeskClockiem: godzina, pogoda, temperatura i wydarzenie z kalendarza"
+ width="880" height="587">
+ </div>
+ </div>
+ <section id="funkcje">
+ <div class="wrap">
+ <h2>Co potrafi</h2>
+ <p class="sub">Najważniejsze rzeczy na jednym ekranie, czytelne z drugiego końca pokoju.</p>
+ <div class="grid">
+ <div class="card"><div class="ico">🕒</div><h3>Zegar i kalendarz</h3><p>Duży zegar, data i dzisiejsze wydarzenia z kalendarza Twojego konta.</p></div>
+ <div class="card"><div class="ico">🌦️</div><h3>Pogoda i ostrzeżenia</h3><p>Prognoza, efekty pogodowe (deszcz, śnieg, burza, mgła) i ostrzeżenia IMGW.</p></div>
+ <div class="card"><div class="ico">📻</div><h3>Radio internetowe</h3><p>Katalog stacji z całego świata. Gra dalej, nawet kiedy ktoś do Ciebie dzwoni.</p></div>
+ <div class="card"><div class="ico">📱</div><h3>Sterowanie z telefonu</h3><p>Zeskanuj kod QR i steruj radiem przez przeglądarkę, także głośnikiem Bluetooth.</p></div>
+ <div class="card"><div class="ico">🖼️</div><h3>Ramka na zdjęcia</h3><p>Twoje zdjęcia w tle, bez dostępu do całej galerii.</p></div>
+ <div class="card"><div class="ico">🎛️</div><h3>Edytor układu</h3><p>Przesuwasz i skalujesz elementy palcem. Układ można wyeksportować i zaimportować.</p></div>
+ </div>
+ </div>
+ </section>
+ <section id="instalacja">
+ <div class="wrap">
+ <h2>Instalacja w 4 krokach</h2>
+ <p class="sub">Aplikacji nie ma w Sklepie Play, instalujesz ją z pliku APK.</p>
+ <ol class="steps">
+ <li><strong>Otwórz tę stronę na tablecie</strong> <span>– na urządzeniu, na którym DeskClock ma działać. Kopiowanie pliku z telefonu bywa kłopotliwe.</span></li>
+ <li><strong>Kliknij „Pobierz DeskClock”</strong> <span>– zawsze dostaniesz najnowszą stabilną wersję.</span></li>
+ <li><strong>Otwórz pobrany plik</strong> <span>– jeśli Android zapyta, zezwól przeglądarce na instalowanie aplikacji z nieznanych źródeł.</span></li>
+ <li><strong>Uruchom i ustaw</strong> <span>– do ustawień wejdziesz, przytrzymując godzinę na ekranie.</span></li>
+ </ol>
+ <p class="sub" style="margin-top:20px">Kolejne wersje aplikacja pokaże sama i zainstaluje je dopiero po Twoim kliknięciu. Przed instalacją sprawdza sumę kontrolną pliku.</p>
+ </div>
+ </section>
+ <section id="uczciwie">
+ <div class="wrap">
+ <h2>Zanim zaufasz randomowi z internetu</h2>
+ <p class="sub">Projekt hobbystyczny, udostępniony „tak jak jest”. Kod źródłowy jest publiczny.</p>
+ <div class="two">
+ <div class="card">
+ <h3>Uprawnienia</h3>
+ <ul class="clean">
+ <li>Internet – pogoda, radio, aktualizacje</li>
+ <li>Lokalizacja – pogoda dla Twojej okolicy</li>
+ <li>Kalendarz (tylko odczyt) – wydarzenia na ekranie</li>
+ <li>Instalowanie aplikacji – aktualizacje po kliknięciu</li>
+ <li>Autostart – zegar wraca po restarcie</li>
+ </ul>
+ <p style="margin-top:10px">Bez mikrofonu, aparatu i kontaktów. Aplikacja nie zbiera żadnych danych o użytkownikach.</p>
+ </div>
+ <div class="card">
+ <h3>Dobrze wiedzieć</h3>
+ <ul class="clean">
+ <li>Strona sterowania radiem nie ma PIN-u. Każdy w Twoim Wi-Fi może zmienić stację, ale da się ją wyłączyć.</li>
+ <li>Ekrany AMOLED mogą się wypalać przy stałym obrazie.</li>
+ <li>Stała praca na zasilaniu i stara bateria to Twoja decyzja i Twoje ryzyko.</li>
+ <li>Minimum: Android 4.4. Najlepiej sprawdzony na 7.1.</li>
+ </ul>
+ </div>
+ </div>
+ </div>
+ </section>
+ <section id="pomoc">
+ <div class="wrap help-box">
+ <div>
+ <h2>Pytania i pomoc</h2>
+ <p class="sub" style="margin-bottom:22px">Problemy z instalacją, pytania i zgłoszenia błędów – zapraszam do grupy na Facebooku. Grupa jest publiczna, więc odpowiedzi przeczytasz bez dołączania, a często pomoże ktoś, kto ma taki sam tablet.</p>
+ <a class="btn btn-ghost" href="https://www.facebook.com/groups/2183071565749290" target="_blank" rel="noopener">Grupa DeskClocka na Facebooku</a>
+ </div>
+ <div class="card">
+ <h3>Zgłaszając problem, podaj:</h3>
+ <ul class="clean">
+ <li>model urządzenia,</li>
+ <li>wersję Androida,</li>
+ <li>wersję DeskClocka (Ustawienia → O aplikacji),</li>
+ <li>co dokładnie się dzieje.</li>
+ </ul>
+ </div>
+ </div>
+ </section>
+ <section id="kawa">
+ <div class="wrap">
+ <div class="coffee-box">
+ <h2>☕ Podoba Ci się DeskClock?</h2>
+ <p>DeskClock jest darmowy i taki pozostanie. Jeśli Twój stary tablet znowu się do czegoś przydał i masz ochotę postawić autorowi kawę, będzie mi bardzo miło. To oczywiście żaden obowiązek.</p>
+ <a class="btn btn-coffee" href="https://buycoffee.to/panzaba" target="_blank" rel="noopener">☕ Postaw kawę</a>
+ </div>
+ </div>
+ </section>
 </main>
-
 <footer>
-  <div class="wrap">
-    <div class="links">
-      <a href="https://github.com/panZaba/DeskClock-releases/tree/main/stable">Wszystkie pliki (stable)</a>
-      <a href="https://github.com/panZaba/DeskClock-releases/blob/main/stable/MANUAL_PL.md">Instrukcja</a>
-      <a href="https://github.com/panZaba/DeskClock-releases/blob/main/stable/WHATS_NEW_PL.md">Co nowego</a>
-      <a href="https://github.com/panZaba/DeskClock_Build">Kod źródłowy</a>
-    </div>
-    <div>DeskClock · projekt hobbystyczny Pana Żaby · dane pogodowe: Open-Meteo, ostrzeżenia: IMGW-PIB</div>
-  </div>
+ <div class="wrap">
+ <div class="links">
+ <a href="https://github.com/panZaba/DeskClock-releases/tree/main/stable">Wszystkie pliki (stable)</a>
+ <a href="https://github.com/panZaba/DeskClock-releases/blob/main/stable/MANUAL_PL.md">Instrukcja</a>
+ <a href="https://github.com/panZaba/DeskClock-releases/blob/main/stable/WHATS_NEW_PL.md">Co nowego</a>
+ <a href="https://www.facebook.com/groups/2183071565749290" target="_blank" rel="noopener">Grupa na Facebooku</a>
+ <a href="https://github.com/panZaba/DeskClock_Build">Kod źródłowy</a>
+ </div>
+ <div>DeskClock · projekt hobbystyczny Pana Żaby · dane pogodowe: Open-Meteo, ostrzeżenia: IMGW-PIB</div>
+ </div>
 </footer>
-
 <script>
-  // Zawsze najnowsza wersja stable: adres APK i numer wersji czytamy z tego samego update.json,
-  // którego używa aplikacja. Gdy się nie uda, przycisk prowadzi do folderu /stable.
-  (function () {
-    var btn = document.getElementById('downloadBtn');
-    var info = document.getElementById('versionInfo');
-    fetch('https://raw.githubusercontent.com/panZaba/DeskClock-releases/main/stable/update.json', { cache: 'no-store' })
-      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function (j) {
-        var url = String(j.url || '');
-        if (url.indexOf('https://raw.githubusercontent.com/panZaba/DeskClock-releases/') !== 0) return;
-        btn.href = url;
-        var name = String(j.versionName || '').trim();
-        if (name) btn.textContent = '⬇ Pobierz DeskClock ' + name;
-        info.textContent = 'Najnowsza stabilna wersja' + (name ? ' ' + name : '') + ' · Android 4.4 i nowszy';
-      })
-      .catch(function () { /* zostaje link do folderu /stable */ });
-  })();
+ // Zawsze najnowsza wersja stable: adres APK i numer wersji czytamy z tego samego update.json,
+ // którego używa aplikacja. Gdy się nie uda, przycisk prowadzi do folderu /stable.
+ (function () {
+ var btn = document.getElementById('downloadBtn');
+ var info = document.getElementById('versionInfo');
+ fetch('https://raw.githubusercontent.com/panZaba/DeskClock-releases/main/stable/update.json', { cache: 'no-store' })
+ .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+ .then(function (j) {
+ var url = String(j.url || '');
+ if (url.indexOf('https://raw.githubusercontent.com/panZaba/DeskClock-releases/') !== 0) return;
+ btn.href = url;
+ var name = String(j.versionName || '').trim();
+ if (name) btn.textContent = '⬇ Pobierz DeskClock ' + name;
+ info.textContent = 'Najnowsza stabilna wersja' + (name ? ' ' + name : '') + ' · Android 4.4 i nowszy';
+ })
+ .catch(function () { /* zostaje link do folderu /stable */ });
+ })();
 </script>
 </body>
 </html>
