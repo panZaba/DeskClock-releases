@@ -88,6 +88,11 @@
  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
  ul.clean { margin: 0; padding-left: 20px; color: var(--muted); }
  ul.clean li { margin: 4px 0; }
+ .warn {
+ background: #2a1d06; border: 1px solid #5a4314; border-radius: var(--radius);
+ padding: 18px 20px; color: #e9d6b0; margin: 0 0 24px;
+ }
+ .warn strong { color: #ffd98f; }
  .help-box { display: grid; grid-template-columns: 1.2fr 1fr; gap: 24px; align-items: center; }
  .coffee-box {
  background: linear-gradient(135deg, #2a1d06, #1a1408); border: 1px solid #5a4314;
@@ -119,6 +124,7 @@
  <nav class="nav-links" aria-label="Menu">
  <a href="#funkcje">Funkcje</a>
  <a href="#instalacja">Instalacja</a>
+ <a href="#bateria">Bez baterii</a>
  <a href="#uczciwie">Uczciwie</a>
  <a href="#pomoc">Pomoc</a>
  <a href="#kawa">Kawa ☕</a>
@@ -171,6 +177,49 @@
  <p class="sub" style="margin-top:20px">Kolejne wersje aplikacja pokaże sama i zainstaluje je dopiero po Twoim kliknięciu. Przed instalacją sprawdza sumę kontrolną pliku.</p>
  </div>
  </section>
+ <section id="bateria">
+ <div class="wrap">
+ <h2>Tablet na stałe: zasilanie bez baterii</h2>
+ <p class="sub">Dodatek dla osób, które potrafią lutować. Bateria litowo-jonowa stale podłączona do ładowarki z czasem puchnie i może się zapalić, dlatego przy pracy 24/7 wiele osób ją wyjmuje i zasila urządzenie wprost z zasilacza.</p>
+ <div class="warn">
+ <strong>Uwaga.</strong> To opis sposobu, który sam stosuję, a nie zalecenie producenta urządzenia ani część aplikacji. Wymaga lutowania i multimetru. Robisz to wyłącznie na własną odpowiedzialność, a ja nie odpowiadam za uszkodzony sprzęt ani szkody wynikłe z przeróbki. Jeśli nie masz doświadczenia z lutowaniem, lepiej tego nie rób. Nie przerabiaj też cudzych urządzeń bez wiedzy ich właściciela.
+ </div>
+ <ol class="steps">
+ <li><strong>Przygotowanie</strong> <span>– wyłącz urządzenie i odłącz ładowarkę. Zdejmij tylną obudowę i wyjmij baterię. Nie przekłuwaj jej i nie zwieraj styków. Zużytą lub spuchniętą baterię oddaj do punktu zbiórki.</span></li>
+ <li><strong>Znajdź styki baterii</strong> <span>– na płytce są styki plus (+) i minus (−), a ich oznaczenia znajdziesz też na samej baterii. Przed lutowaniem sprawdź polaryzację multimetrem.</span></li>
+ <li><strong>Zasilanie</strong> <span>– zasilacz USB 5 V, min. 2 A, dobrej jakości. Moja metoda: czerwony (+) i czarny (−) przewód z kabla USB lutuję do styków baterii, 5 V wprost. To więcej niż napięcie baterii (3,7–4,2 V), więc działa poza jej specyfikacją. U mnie sprawdziło się na wymienionych niżej urządzeniach, ale nie mam gwarancji, że zadziała na innym. Ostrożniejszy wariant: dioda krzemowa na min. 2–3 A szeregowo na przewodzie +, która obniża napięcie o ok. 0,7 V. Spadek napięcia na diodzie zależy od poboru prądu, więc to tylko przybliżenie.</span></li>
+ <li><strong>Lutowanie</strong> <span>– lutuj krótko i sprawdź, czy cyna nie łączy sąsiednich pól. Zabezpiecz kabel taśmą lub klejem, żeby szarpnięcie nie zerwało pól lutowniczych.</span></li>
+ <li><strong>Pierwsze uruchomienie</strong> <span>– podłącz zasilanie i włącz urządzenie. Przez pierwsze minuty sprawdzaj, czy płytka i kabel się nie nagrzewają, a jeśli tak, odłącz zasilanie. Niektóre modele nie startują bez trzeciego styku baterii (czujnik temperatury). U mnie nie było to potrzebne. Wyprowadź kabel przez otwór w pokrywie, bez ostrych krawędzi, i upewnij się, że obudowa nie dociska przewodów ani lutów.</span></li>
+ </ol>
+ <p class="sub" style="margin-top:20px">Po zaniku prądu urządzenie się wyłączy, bo nie ma baterii, która by je podtrzymała. To, czy włączy się samo po powrocie zasilania, zależy od modelu. Telefon może też pokazywać dziwny poziom baterii albo ostrzeżenia.</p>
+ <div class="two">
+ <div class="card">
+ <h3>Sprawdzone przeze mnie na</h3>
+ <ul class="clean">
+ <li>Sony Xperia Z1</li>
+ <li>Sony Ericsson Xperia Arc</li>
+ <li>tablet ASUS</li>
+ <li>tablet Samsung</li>
+ <li>starszy telefon LG</li>
+ </ul>
+ <p style="margin-top:10px">Na wszystkich pięciu zadziałało. Na innym modelu efekt może być inny.</p>
+ </div>
+ <div class="card">
+ <h3>Inni, którzy robili podobne przeróbki</h3>
+ <p style="margin-bottom:8px">Opisy po angielsku, często z obniżeniem napięcia diodą lub przetwornicą. Czytasz i robisz na własną odpowiedzialność.</p>
+ <ul class="clean">
+ <li><a href="https://www.instructables.com/Power-an-Android-Phone-Without-Battery/" target="_blank" rel="noopener">Instructables</a>: Galaxy S3 zasilany z gniazdka</li>
+ <li><a href="https://yaky.dev/2022-09-06-smartphone-without-battery/" target="_blank" rel="noopener">yaky.dev</a>: Galaxy S5, 5 V z diodą, czujnik temperatury</li>
+ <li><a href="https://www.reddit.com/r/diyelectronics/comments/rfa31n/using_power_supply_instead_of_battery_on_phone/" target="_blank" rel="noopener">Reddit r/diyelectronics</a>: dioda, zasilacz 2–3 A, kondensator</li>
+ <li><a href="https://community.home-assistant.io/t/ha-dashboard-on-android-tablet-battery-bloated-use-capacitor-and-a-diode-to-trick-a-tablet-into-booting-off-usb-with-no-battery/828984" target="_blank" rel="noopener">Home Assistant Community</a>: tablet jako panel, dioda i kondensator</li>
+ <li><a href="https://adrian.siemieniak.net/portal/how-to-prepare-android-tablet-for-home-assistant-battery-less-console/" target="_blank" rel="noopener">Sauron's TrashPage</a>: tablet jako panel, 5 V wprost</li>
+ <li><a href="https://www.youtube.com/watch?v=7f8SliNGeDM" target="_blank" rel="noopener">GreatScott! (YouTube)</a>: Samsung, 5 V z diodą</li>
+ <li><a href="https://www.youtube.com/watch?v=BPY9mSfWG_U" target="_blank" rel="noopener">New Tec Pro (YouTube)</a>: przetwornica LM2596 na 3,9 V</li>
+ </ul>
+ </div>
+ </div>
+ </div>
+ </section>
  <section id="uczciwie">
  <div class="wrap">
  <h2>Zanim zaufasz randomowi z internetu</h2>
@@ -203,7 +252,7 @@
  <div class="wrap help-box">
  <div>
  <h2>Pytania i pomoc</h2>
- <p class="sub" style="margin-bottom:22px">Problemy z instalacją, pytania i zgłoszenia błędów – zapraszam do grupy na Facebooku. Grupa jest publiczna, więc odpowiedzi przeczytasz bez dołączania, być może pomoże ktoś, kto ma taki sam tablet.</p>
+ <p class="sub" style="margin-bottom:22px">Problemy z instalacją, pytania i zgłoszenia błędów – zapraszam do grupy na Facebooku. Grupa jest publiczna, więc odpowiedzi przeczytasz bez dołączania, a często pomoże ktoś, kto ma taki sam tablet.</p>
  <a class="btn btn-ghost" href="https://www.facebook.com/groups/2183071565749290" target="_blank" rel="noopener">Grupa DeskClocka na Facebooku</a>
  </div>
  <div class="card">
