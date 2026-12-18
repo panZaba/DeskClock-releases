@@ -131,7 +131,7 @@
  <h1>Drugie życie <em>starego tabletu</em></h1>
  <p class="lead">Masz stary tablet w szufladzie? DeskClock zamieni go w zegar biurkowy z pogodą, kalendarzem i radiem internetowym. Za darmo, bez reklam i bez zakładania kont.</p>
  <div class="cta">
- <a id="downloadBtn" class="btn btn-primary" href="https://github.com/panZaba/DeskClock-releases/tree/main/stable">⬇ Pobierz DeskClock</a>
+ <a id="downloadBtn" class="btn btn-primary" href="https://raw.githubusercontent.com/panZaba/DeskClock-releases/main/stable/DeskClock-600059.apk">⬇ Pobierz DeskClock</a>
  <a class="btn btn-ghost" href="#instalacja">Jak zainstalować?</a>
  </div>
  <div id="versionInfo" class="version" aria-live="polite">Najnowsza stabilna wersja · Android 4.4 i nowszy</div>
@@ -203,7 +203,7 @@
  <div class="wrap help-box">
  <div>
  <h2>Pytania i pomoc</h2>
- <p class="sub" style="margin-bottom:22px">Problemy z instalacją, pytania i zgłoszenia błędów – zapraszam do grupy na Facebooku. Grupa jest publiczna, więc odpowiedzi przeczytasz bez dołączania, a często pomoże ktoś, kto ma taki sam tablet.</p>
+ <p class="sub" style="margin-bottom:22px">Problemy z instalacją, pytania i zgłoszenia błędów – zapraszam do grupy na Facebooku. Grupa jest publiczna, więc odpowiedzi przeczytasz bez dołączania, być może pomoże ktoś, kto ma taki sam tablet.</p>
  <a class="btn btn-ghost" href="https://www.facebook.com/groups/2183071565749290" target="_blank" rel="noopener">Grupa DeskClocka na Facebooku</a>
  </div>
  <div class="card">
@@ -241,21 +241,31 @@
 </footer>
 <script>
  // Zawsze najnowsza wersja stable: adres APK i numer wersji czytamy z tego samego update.json,
- // którego używa aplikacja. Gdy się nie uda, przycisk prowadzi do folderu /stable.
+ // którego używa aplikacja. Używamy XMLHttpRequest (działa też na starych przeglądarkach).
+ // Gdy się nie uda, przycisk zostaje z domyślnym, bezpośrednim linkiem do APK z HTML.
  (function () {
  var btn = document.getElementById('downloadBtn');
  var info = document.getElementById('versionInfo');
- fetch('https://raw.githubusercontent.com/panZaba/DeskClock-releases/main/stable/update.json', { cache: 'no-store' })
- .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
- .then(function (j) {
+ if (!btn || !info) return;
+
+ function apply(j) {
  var url = String(j.url || '');
  if (url.indexOf('https://raw.githubusercontent.com/panZaba/DeskClock-releases/') !== 0) return;
  btn.href = url;
- var name = String(j.versionName || '').trim();
+ var name = String(j.versionName || '').replace(/^\s+|\s+$/g, '');
  if (name) btn.textContent = '⬇ Pobierz DeskClock ' + name;
  info.textContent = 'Najnowsza stabilna wersja' + (name ? ' ' + name : '') + ' · Android 4.4 i nowszy';
- })
- .catch(function () { /* zostaje link do folderu /stable */ });
+ }
+
+ try {
+ var x = new XMLHttpRequest();
+ x.open('GET', 'https://raw.githubusercontent.com/panZaba/DeskClock-releases/main/stable/update.json', true);
+ x.onreadystatechange = function () {
+ if (x.readyState !== 4 || x.status !== 200) return;
+ try { apply(JSON.parse(x.responseText)); } catch (e) { /* zostaje link z HTML */ }
+ };
+ x.send();
+ } catch (e) { /* zostaje link z HTML */ }
  })();
 </script>
 </body>
