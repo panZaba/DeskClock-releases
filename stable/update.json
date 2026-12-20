@@ -1,8 +1,8 @@
 {
-  "versionCode": 600059,
-  "versionName": "4.2.59",
-  "url": "https://raw.githubusercontent.com/panZaba/DeskClock-releases/main/stable/DeskClock-600059.apk",
-  "sha256": "2683f5f1ae4a324656d9ef05d4d48102048a5c80ff1595e050f1937b1b8a1434",
-  "changelog": "Update build.yml",
+  "versionCode": 600063,
+  "versionName": "4.2.63",
+  "url": "https://raw.githubusercontent.com/panZaba/DeskClock-releases/main/stable/DeskClock-600063.apk",
+  "sha256": "297f390f68a00dc94d0e404a7eb495fbdf5619bba2ac0dc7da6235cff8366113",
+  "changelog": "Sound EQ, update of IP:PORT, small bug fixes",
   "channel": "stable"
 }

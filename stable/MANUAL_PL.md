@@ -52,6 +52,8 @@ Panel radia przewija się w całości razem z tytułem, adresem sterowania, kode
 - **Dodaj nową → Wyszukaj w katalogu** od razu pokazuje listę polskich stacji z katalogu Radio Browser (zapamiętaną w tablecie, odświeżaną co 7 dni). Każda wpisana litera filtruje nazwy po fragmencie — „rock” znajdzie „Radio Rock” i „Rock Radio”; wielkość liter i polskie znaki nie mają znaczenia. Od 3 znaków, po krótkiej pauzie, dochodzi sekcja **Cały świat**; przycisk **Szukaj w całym katalogu** wymusza to wyszukiwanie. Stacja z kilkoma streamami ma ich liczbę w nawiasie — wybierz jeden.
 - Przycisk **Bluetooth** w nagłówku panelu (tylko Android do 11) włącza i wyłącza Bluetooth oraz łączy wybrany, wcześniej sparowany głośnik. Parowanie nowego urządzenia robi się w ustawieniach Androida.
 - **Dodaj nową → Wpisz stację ręcznie** pozwala podać nazwę i adres HTTP/HTTPS.
+- Pod głośnością jest **korektor**: **Bass** (0 → +1 → +2 → +3 → 0) i **Mowa** (ON/OFF). Włączenie basu wyłącza Mowę i odwrotnie. Ustawienie obowiązuje dla wszystkich stacji i jest zapamiętywane. Jeśli urządzenie nie ma systemowego korektora, przyciski są wyszarzone.
+- Na dole panelu jest link do strony projektu (pomoc, nowości, kontakt z autorem).
 
 ## Sterowanie radiem przez WWW
 
@@ -67,7 +69,44 @@ Strona WWW pozwala:
 - sterować Bluetooth tabletu: włączać/wyłączać i wybierać głośnik (przycisk **Bluetooth**, widoczny tylko na Androidzie do 11),
 - dodawać stację przez ręczny URL.
 
+- **Sleep** — wyłącznik czasowy radia: kolejne naciśnięcia ustawiają 30 → 60 → 90 min → wyłączony (działa tylko, gdy radio gra),
+- **Refresh** — zeruje cykl odświeżania, tak jak dotknięcie zegara,
+- **Zdjęcie >>** — następne zdjęcie ramki (przycisk jest aktywny tylko w trybie ramki na zdjęcia),
+- **RDS ON/OFF** — tytuł utworu w polu daty (to samo ustawienie co w aplikacji),
+- **Bass** i **Mowa** — korektor, tak samo jak w panelu radia w aplikacji,
+- **Aktualizacja DeskClock** — sprawdzenie aktualizacji, pobranie i otwarcie instalacji na tablecie; instalację trzeba potwierdzić na ekranie tabletu.
+
 Aplikacja i strona WWW korzystają z jednej wspólnej kolejności stacji.
+
+### RDS — tytuł utworu w polu daty
+
+Gdy radio gra, a w **Ustawienia → Wygląd** włączone jest **RDS**, pole daty pokazuje na zmianę: 5 sekund datę, potem ♪ tytuł aktualnego utworu. Długi tytuł przewija się, krótki jest widoczny 5 sekund. Jeżeli stacja nie podaje tytułu, pojawia się jej nazwa. Po wyłączeniu RDS w polu daty jest zawsze sama data. Tytuł pochodzi z metadanych strumienia (ICY) — nie każda stacja je wysyła.
+
+## Klawiatura i pilot
+
+DeskClock można obsługiwać klawiaturą lub pilotem Bluetooth/USB, np. prezenterem. W **Ustawienia → Klawiatura i pilot**:
+
+1. Włącz **Obsługa klawiatury i pilota**.
+2. Wybierz **Przypisz klawisze**, dotknij akcji i naciśnij klawisz. Krótkie naciśnięcie i przytrzymanie (co najmniej 0,6 s) to osobne przypisania. Jeżeli klawisz jest już zajęty, aplikacja zapyta, czy go zastąpić. Jedna akcja może mieć kilka klawiszy.
+
+| Akcja | Komunikat na ekranie |
+|---|---|
+| Głośniej / ciszej (co 5%) | głośnik + poziom, np. „+ 45” |
+| Następna / poprzednia stacja | radio „>>” / „<<” |
+| Radio włącz / wyłącz (włącza ostatnio graną stację) | radio „ON” / „OFF” |
+| Bluetooth włącz / wyłącz | Bluetooth „ON” / „OFF” |
+| Ulubiona stacja 1–9 (pozycja 1–9 na liście stacji) | serce + numer |
+| Ramka — następne zdjęcie (tylko w trybie ramki) | zdjęcie „>>” |
+| Wyłącznik czasowy radia 30 → 60 → 90 min → wył. | zegarek „30” / „60” / „90” / „OFF” |
+| Odśwież — zerowanie cyklu odświeżania | strzałki odświeżania |
+
+Komunikat jest widoczny przez sekundę. Kreska „–” oznacza, że akcji nie dało się wykonać (np. brak stacji na danej pozycji, radio nie gra przy wyłączniku czasowym, ekran nie jest w trybie ramki).
+
+- Przypisane klawisze obsługuje DeskClock, pozostałe działają normalnie.
+- Klawisz tylko z krótkim naciśnięciem reaguje od razu. Gdy ma też akcję długą, krótka wykona się po puszczeniu klawisza.
+- Klawisze działają, gdy widoczny jest główny ekran DeskClock (także z ramką na zdjęcia).
+- Wyłączenie Bluetooth rozłącza też pilota lub klawiaturę Bluetooth. Ponownie włączysz go z ekranu tabletu albo ze strony WWW.
+- Ręczne wyłączenie radia kasuje wyłącznik czasowy. Zmiana stacji go nie kasuje.
 
 ## Pogoda, efekty i jasność
 
@@ -94,6 +133,12 @@ W **Ustawienia → Aktualizacje** wybierz kanał:
 - **Beta** — sprawdzanie w każdym cyklu, czyli co 5 minut.
 
 Sprawdzanie automatyczne i ręczne pobiera tylko mały plik z informacją o wersji. APK nie jest pobierane w tle — pobieranie rozpoczyna się dopiero po dotknięciu opcji instalacji i potwierdzeniu przez użytkownika. Przed uruchomieniem instalatora aplikacja weryfikuje sumę SHA‑256.
+
+Aktualizację można też uruchomić ze strony sterowania WWW (sekcja **Aktualizacja DeskClock**). Strona sprawdza i pobiera aktualizację tak samo jak Ustawienia, ale okno instalacji pojawia się na tablecie i trzeba je potwierdzić na miejscu. Po instalacji DeskClock uruchamia się ponownie sam (jeżeli włączony jest autostart).
+
+### Starsze Androidy i certyfikaty
+
+Androidy starsze niż 7.1.1 nie znają części współczesnych certyfikatów głównych (np. Let's Encrypt). DeskClock dołącza brakujące, zaufane certyfikaty i używa ich na takich urządzeniach do wszystkich połączeń HTTPS — katalogu stacji, strumieni radia, pogody i ostrzeżeń. Weryfikacja certyfikatów nie jest wyłączana. Jeżeli mimo to któraś stacja HTTPS nie gra, podaj jej adres na grupie projektu.
 
 ## Instrukcja i „Co nowego”
 

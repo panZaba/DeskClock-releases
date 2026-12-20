@@ -1,5 +1,20 @@
 # DeskClock — co nowego
 
+## 4.4.x — korektor, aktualizacja z WWW, starsze Androidy
+
+- **Korektor dźwięku radia.** Pod głośnością (w panelu radia i na stronie WWW) są dwa przyciski: **Bass** (kolejne naciśnięcia: 0 → +1 → +2 → +3 → 0) i **Mowa** (ON/OFF — mniej dudnienia, wyraźniejszy głos). Bass i Mowa wykluczają się nawzajem. Ustawienie jest zapamiętywane. Działa tylko na urządzeniach z systemowym korektorem; na pozostałych przyciski są wyszarzone.
+- **Aktualizacja ze strony WWW.** Na stronie sterowania jest sekcja **Aktualizacja DeskClock**: sprawdzenie, pobranie i otwarcie instalacji na tablecie. Samą instalację trzeba potwierdzić na ekranie tabletu — tego Android nie pozwala zrobić zdalnie.
+- **Starsze Androidy (przed 7.1.1):** katalog stacji i strumienie HTTPS nie działały z błędem „Trust anchor for certification path not found”. Aplikacja dołącza teraz brakujące, zaufane certyfikaty główne (m.in. Let's Encrypt). Na nowszych Androidach nic się nie zmienia.
+- W panelu radia i na stronie WWW jest link do strony projektu: pomoc, nowości i kontakt z autorem.
+
+## 4.3.x — RDS, klawiatura i pilot
+
+- **RDS — tytuł utworu w polu daty.** Gdy gra radio, pole daty pokazuje na zmianę: 5 sekund datę, potem ♪ tytuł utworu. Długi tytuł przewija się jak tekst kalendarza. Gdy stacja nie podaje tytułu, widać jej nazwę. Włączysz i wyłączysz to w **Ustawienia → Wygląd → RDS** oraz przyciskiem **RDS** na stronie WWW. Po wyłączeniu w polu daty jest zawsze sama data.
+- **Obsługa klawiatury i pilota** (Bluetooth, USB, prezenter). Nowa sekcja **Ustawienia → Klawiatura i pilot**: włącznik i przypisywanie klawiszy przez ich naciśnięcie. Krótkie naciśnięcie i przytrzymanie (od 0,6 s) to osobne klawisze, więc 4-przyciskowy prezenter obsłuży 8 akcji.
+- Akcje: głośniej/ciszej (co 5%), następna/poprzednia stacja, radio włącz/wyłącz (włącza ostatnio graną stację), Bluetooth włącz/wyłącz, ulubione stacje 1–9 (pozycje 1–9 z listy stacji), ramka — następne zdjęcie, wyłącznik czasowy radia 30 → 60 → 90 min → wył., odświeżenie (zerowanie cyklu odświeżania).
+- **Duży komunikat na ekranie** po każdym poleceniu z klawiatury: ikona i krótki tekst (np. głośnik „+ 45”, radio „>>”, serce „3”, zegarek „60”), widoczny przez sekundę i czytelny z kilku metrów.
+- **Nowe przyciski na stronie WWW:** **Sleep**, **Refresh**, **Zdjęcie >>** (aktywny tylko w trybie ramki) i **RDS ON/OFF**.
+
 ## 4.2.x — ramka na zdjęcia, Bluetooth, nowy katalog stacji
 
 - **Cyfrowa ramka na zdjęcia.** Tło „Zdjęcia (ramka)” pokazuje zbiór zdjęć zamiast jednego obrazu. Zdjęcia dodasz kilka naraz, usuniesz zaznaczone, ustawisz zmianę co 3, 5, 10, 15 lub 30 minut i kolejność: wg nazwy, wg daty zdjęcia (EXIF) albo losowo. Dotychczasowe zdjęcie tła trafiło do zbioru automatycznie. Zdjęcia z telefonu nie są już obrócone.
