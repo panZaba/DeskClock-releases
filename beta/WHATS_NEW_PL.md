@@ -1,5 +1,14 @@
 # DeskClock — co nowego
 
+## 4.5.x — jakość powietrza, szybsza ramka, panel radia
+
+- **Jakość powietrza GIOŚ.** Nowa sekcja **Ustawienia → Jakość powietrza**. Po zaznaczeniu **Pokazuj jakość powietrza** na środku ekranu pojawia się kafelek „Jakość powietrza” z kategorią indeksu (np. „Dobry”) w kolorze skali. Przesuniesz go i zmienisz jego rozmiar w edytorze układu (przytrzymaj kafelek).
+- Stacja: domyślnie najbliższa, do 20 km od lokalizacji pogody. Jeśli w okolicy nie ma stacji, wybierzesz ją z listy (województwo → stacja).
+- **Dotknięcie kafelka** otwiera szczegóły: indeks ogólny ze skalą 0–5, osobno PM10, PM2,5, NO2, SO2 i O3 (z zaznaczonym najgorszym wskaźnikiem), stacja i odległość, godziny danych.
+- Ze względu na limity API GIOŚ DeskClock sam decyduje, kiedy odświeżyć dane — raz na godzinę, o pełnej godzinie. Źródło danych: GIOŚ - EKOINFONET.
+- **Ramka na zdjęcia:** nowy, najkrótszy okres zmiany zdjęcia — **1 minuta**.
+- **Panel radia (w aplikacji i na stronie WWW):** głośność i przycisk **Stop** są teraz na górze, nad stacjami. Pod nimi korektor (Bass / Mowa), dalej kafelki stacji.
+
 ## 4.4.x — korektor, aktualizacja z WWW, starsze Androidy
 
 - **Korektor dźwięku radia.** Pod głośnością (w panelu radia i na stronie WWW) są dwa przyciski: **Bass** (kolejne naciśnięcia: 0 → +1 → +2 → +3 → 0) i **Mowa** (ON/OFF — mniej dudnienia, wyraźniejszy głos). Bass i Mowa wykluczają się nawzajem. Ustawienie jest zapamiętywane. Działa tylko na urządzeniach z systemowym korektorem; na pozostałych przyciski są wyszarzone.
@@ -17,7 +26,7 @@
 
 ## 4.2.x — ramka na zdjęcia, Bluetooth, nowy katalog stacji
 
-- **Cyfrowa ramka na zdjęcia.** Tło „Zdjęcia (ramka)” pokazuje zbiór zdjęć zamiast jednego obrazu. Zdjęcia dodasz kilka naraz, usuniesz zaznaczone, ustawisz zmianę co 3, 5, 10, 15 lub 30 minut i kolejność: wg nazwy, wg daty zdjęcia (EXIF) albo losowo. Dotychczasowe zdjęcie tła trafiło do zbioru automatycznie. Zdjęcia z telefonu nie są już obrócone.
+- **Cyfrowa ramka na zdjęcia.** Tło „Zdjęcia (ramka)” pokazuje zbiór zdjęć zamiast jednego obrazu. Zdjęcia dodasz kilka naraz, usuniesz zaznaczone, ustawisz zmianę co 3, 5, 10, 15 lub 30 minut (od 4.5.x także co 1 minutę) i kolejność: wg nazwy, wg daty zdjęcia (EXIF) albo losowo. Dotychczasowe zdjęcie tła trafiło do zbioru automatycznie. Zdjęcia z telefonu nie są już obrócone.
 - **Bluetooth w panelu radia i na stronie WWW** (Android do 11, np. tablet z Androidem 7): włączanie/wyłączanie Bluetooth i wybór sparowanego głośnika.
 - **Nowy katalog stacji.** „Z katalogu” od razu pokazuje listę polskich stacji, a każda litera filtruje ją po fragmencie nazwy („rock” znajdzie i „Radio Rock”, i „Rock Radio”). Od 3 znaków dochodzą wyniki z całego świata; jest też przycisk **Szukaj w całym katalogu**.
 - **Usuwanie stacji ze strony WWW** — przycisk **×** przy stacji.

@@ -4,13 +4,14 @@ Instrukcja dotyczy bieżącej wersji aplikacji publikowanej w repozytorium `panZ
 
 ## Ekran główny
 
-DeskClock pracuje w orientacji poziomej i wyświetla konfigurowalne pola: zegar, datę, kalendarz, ostrzeżenia IMGW, temperaturę, minimum/maksimum, prognozę, stan Wi‑Fi i czas odświeżenia, ciśnienie, dużą ikonę pogody oraz ikonę radia.
+DeskClock pracuje w orientacji poziomej i wyświetla konfigurowalne pola: zegar, datę, kalendarz, ostrzeżenia IMGW, temperaturę, minimum/maksimum, prognozę, stan Wi‑Fi i czas odświeżenia, ciśnienie, dużą ikonę pogody, ikonę radia oraz (po włączeniu) kafelek jakości powietrza.
 
 - Krótkie dotknięcie zegara zeruje cykl odświeżania do `n=1`. Pogoda zostanie pobrana po 10 sekundach, a ostrzeżenia IMGW bezpośrednio po niej.
 - Długie przytrzymanie zegara otwiera **Ustawienia**.
 - Długie przytrzymanie dowolnego innego widocznego pola otwiera edytor układu i od razu zaznacza to pole.
 - Krótkie dotknięcie ikony radia otwiera panel radia.
 - Krótkie dotknięcie ostrzeżenia otwiera jego szczegóły.
+- Krótkie dotknięcie kafelka jakości powietrza otwiera szczegóły indeksu GIOŚ.
 - Jeżeli pojawi się etykieta **Aktualizacja**, jej dotknięcie otwiera Ustawienia od razu w sekcji **Aktualizacje**.
 
 ### Cykl odświeżania
@@ -44,7 +45,7 @@ Plik wyeksportowany na urządzeniu docelowym może zostać umieszczony w `app/sr
 
 ## Radio internetowe
 
-Panel radia przewija się w całości razem z tytułem, adresem sterowania, kodem QR, regulacją głośności, przyciskiem Stop i kafelkami. Przycisk **✕** pozostaje nieruchomy.
+Panel radia przewija się w całości razem z tytułem, adresem sterowania i kodem QR. Zaraz pod nimi są regulacja głośności i przycisk **Stop** (widoczny, gdy radio gra), potem korektor, a niżej kafelki stacji. Tak samo jest ułożona strona WWW. Przycisk **✕** pozostaje nieruchomy.
 
 - Dotknij kafelka stacji, aby rozpocząć lub zatrzymać jej odtwarzanie.
 - Przytrzymaj kafelek i przeciągnij go na inny, aby zmienić kolejność.
@@ -52,7 +53,7 @@ Panel radia przewija się w całości razem z tytułem, adresem sterowania, kode
 - **Dodaj nową → Wyszukaj w katalogu** od razu pokazuje listę polskich stacji z katalogu Radio Browser (zapamiętaną w tablecie, odświeżaną co 7 dni). Każda wpisana litera filtruje nazwy po fragmencie — „rock” znajdzie „Radio Rock” i „Rock Radio”; wielkość liter i polskie znaki nie mają znaczenia. Od 3 znaków, po krótkiej pauzie, dochodzi sekcja **Cały świat**; przycisk **Szukaj w całym katalogu** wymusza to wyszukiwanie. Stacja z kilkoma streamami ma ich liczbę w nawiasie — wybierz jeden.
 - Przycisk **Bluetooth** w nagłówku panelu (tylko Android do 11) włącza i wyłącza Bluetooth oraz łączy wybrany, wcześniej sparowany głośnik. Parowanie nowego urządzenia robi się w ustawieniach Androida.
 - **Dodaj nową → Wpisz stację ręcznie** pozwala podać nazwę i adres HTTP/HTTPS.
-- Pod głośnością jest **korektor**: **Bass** (0 → +1 → +2 → +3 → 0) i **Mowa** (ON/OFF). Włączenie basu wyłącza Mowę i odwrotnie. Ustawienie obowiązuje dla wszystkich stacji i jest zapamiętywane. Jeśli urządzenie nie ma systemowego korektora, przyciski są wyszarzone.
+- Pod głośnością i przyciskiem Stop jest **korektor**: **Bass** (0 → +1 → +2 → +3 → 0) i **Mowa** (ON/OFF). Włączenie basu wyłącza Mowę i odwrotnie. Ustawienie obowiązuje dla wszystkich stacji i jest zapamiętywane. Jeśli urządzenie nie ma systemowego korektora, przyciski są wyszarzone.
 - Na dole panelu jest link do strony projektu (pomoc, nowości, kontakt z autorem).
 
 ## Sterowanie radiem przez WWW
@@ -116,7 +117,7 @@ Pogoda jest pobierana z Open‑Meteo co 15 minut, zgodnie z lokalizacją i model
 
 ### Ramka na zdjęcia
 
-W **Ustawienia → Tło** wybierz rodzaj tła **Zdjęcia (ramka)**. **Zdjęcia w ramce…** otwiera zbiór: **Dodaj zdjęcia** pozwala zaznaczyć kilka zdjęć naraz, dotknięcie miniatury zaznacza ją do usunięcia. Aplikacja zapisuje pomniejszone kopie (do 1920 px, maks. 300 zdjęć); oryginały w galerii zostają nietknięte. Ustaw **Zmiana zdjęcia co** (3–30 min) i **Kolejność zdjęć** (wg nazwy, wg daty zdjęcia z EXIF, losowo). Maska przyciemnienia, rozmycie i dopasowanie działają dla każdego zdjęcia. Pusty zbiór to czarne tło z napisem „Dodaj zdjęcia”.
+W **Ustawienia → Tło** wybierz rodzaj tła **Zdjęcia (ramka)**. **Zdjęcia w ramce…** otwiera zbiór: **Dodaj zdjęcia** pozwala zaznaczyć kilka zdjęć naraz, dotknięcie miniatury zaznacza ją do usunięcia. Aplikacja zapisuje pomniejszone kopie (do 1920 px, maks. 300 zdjęć); oryginały w galerii zostają nietknięte. Ustaw **Zmiana zdjęcia co** (1–30 min) i **Kolejność zdjęć** (wg nazwy, wg daty zdjęcia z EXIF, losowo). Maska przyciemnienia, rozmycie i dopasowanie działają dla każdego zdjęcia. Pusty zbiór to czarne tło z napisem „Dodaj zdjęcia”.
 
 W **Ustawienia → Efekty** można niezależnie włączyć błyski burzy:
 
@@ -124,6 +125,19 @@ W **Ustawienia → Efekty** można niezależnie włączyć błyski burzy:
 - w nocy.
 
 Pozostałe elementy burzy i logika rozpoznawania pogody nie zmieniają się.
+
+## Jakość powietrza (GIOŚ)
+
+W **Ustawienia → Jakość powietrza** zaznacz **Pokazuj jakość powietrza**. Dopiero wtedy aktywne są pozostałe pola.
+
+- Kafelek „Jakość powietrza” pojawia się na środku ekranu, na wierzchu. Przesuń go i ustaw rozmiar w edytorze układu: przytrzymaj kafelek albo dotknij **Położenie kafelka** w ustawieniach.
+- **Stacja pomiarowa:** domyślnie automatycznie najbliższa stacja GIOŚ w promieniu 20 km od lokalizacji ustawionej dla pogody. Gdy w tym promieniu nie ma stacji, ustawienia pokazują „brak stacji w okolicy” — wybierz wtedy stację z listy (województwo → stacja). Pozycja **Automatycznie – najbliższa** przywraca wybór automatyczny.
+- Kafelek pokazuje kategorię indeksu ogólnego w kolorze skali (0 – najlepiej, 5 – najgorzej). „–” oznacza brak aktualnych danych (np. dane starsze niż 3 godziny), „Brak stacji” — brak stacji w promieniu 20 km.
+- Dotknięcie kafelka otwiera szczegóły: indeks ogólny, PM10, PM2,5, NO2, SO2 i O3 (wskaźniki, których stacja nie mierzy, mają opis „brak pomiaru”), najgorszy wskaźnik, stację i odległość oraz godziny danych źródłowych, obliczenia indeksu i pobrania. Okno nie pobiera danych — pokazuje ostatnio zapisane.
+- **Odświeżanie:** ze względu na limity API GIOŚ DeskClock sam decyduje, kiedy pobrać dane. Indeks jest pobierany raz na godzinę, o pełnej godzinie (każde urządzenie z drobnym, stałym przesunięciem do 4 minut). Jeśli GIOŚ nie przeliczył jeszcze danych z poprzedniej godziny, jest jedna ponowna próba po 10 minutach. Cała aplikacja pobiera dane GIOŚ nie częściej niż dwa razy na godzinę — także po restarcie i przy zmianie stacji. Lista stacji jest pobierana raz i odświeżana co 30 dni.
+- Najbliższa stacja jest liczona na urządzeniu; do GIOŚ trafia wyłącznie numer stacji.
+
+Źródło danych: GIOŚ - EKOINFONET. Dane są udostępniane na licencji CC BY 4.0. DeskClock wykorzystuje fragment danych (bieżący indeks jednej stacji) w formie skróconej i przetworzonej. Dane nie są na bieżąco weryfikowane i mogą ulec zmianie.
 
 ## Aktualizacje OTA
 
