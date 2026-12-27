@@ -1,8 +1,8 @@
 {
-  "versionCode": 600066,
-  "versionName": "4.2.66",
-  "url": "https://raw.githubusercontent.com/panZaba/DeskClock-releases/main/beta/DeskClock-600066.apk",
-  "sha256": "e02813e3ea4afcc5e1fe381c8834ba9ad00823b8dc934b6e67022da2ae20aba1",
-  "changelog": "Update AirQuality.kt",
+  "versionCode": 600067,
+  "versionName": "4.2.67",
+  "url": "https://raw.githubusercontent.com/panZaba/DeskClock-releases/main/beta/DeskClock-600067.apk",
+  "sha256": "fcd46744dfe1c84b0c2c2b068d56e66e4f6494f866ca63bdffff00f1b67d681f",
+  "changelog": "Add files via upload",
   "channel": "beta"
 }

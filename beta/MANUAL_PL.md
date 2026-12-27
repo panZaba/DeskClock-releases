@@ -38,7 +38,7 @@ W edytorze można przesuwać pola, zmieniać ich rozmiar uchwytami w rogach, ukr
 
 - **Eksportuj** zapisuje do pliku pozycje, rozmiary, widoczność, warstwy i wyrównanie pól.
 - **Importuj** korzysta z systemowego okna wyboru pliku, więc plik może znajdować się lokalnie lub np. na Dysku Google.
-- Plik nie zawiera ustawień pogody, radia, kalendarza ani innych danych aplikacji.
+- Plik nie zawiera ustawień pogody, radia, kalendarza ani innych danych aplikacji. Do przeniesienia wszystkiego naraz służy **Ustawienia → Kopia zapasowa** (patrz niżej).
 - Layouty są przypisane do kubełka proporcji **4:3**, **20:9** albo **inne**. Aplikacja blokuje import pliku z innego kubełka.
 
 Plik wyeksportowany na urządzeniu docelowym może zostać umieszczony w `app/src/main/assets/` jako `default_layout.json` dla 20:9, `DeskClock-layout-4-3.json` dla 4:3 albo `DeskClock-layout-inne.json` dla pozostałych proporcji. Aplikacja wybiera właściwy plik dla świeżej instalacji i po użyciu polecenia **Domyślny**.
@@ -55,6 +55,14 @@ Panel radia przewija się w całości razem z tytułem, adresem sterowania i kod
 - **Dodaj nową → Wpisz stację ręcznie** pozwala podać nazwę i adres HTTP/HTTPS.
 - Pod głośnością i przyciskiem Stop jest **korektor**: **Bass** (0 → +1 → +2 → +3 → 0) i **Mowa** (ON/OFF). Włączenie basu wyłącza Mowę i odwrotnie. Ustawienie obowiązuje dla wszystkich stacji i jest zapamiętywane. Jeśli urządzenie nie ma systemowego korektora, przyciski są wyszarzone.
 - Na dole panelu jest link do strony projektu (pomoc, nowości, kontakt z autorem).
+
+### Ustawienia radia — odtwarzanie
+
+W **Ustawienia → Radio → Odtwarzanie** są trzy opcje, wszystkie domyślnie wyłączone:
+
+- **Nutka wznawia ostatnią stację** — gdy radio milczy, tapnięcie nutki na ekranie głównym włącza ostatnio graną stację (albo pierwszą z listy). Gdy radio gra, tapnięcie otwiera panel radia, jak bez tej opcji.
+- **Graj po połączeniu Bluetooth** — po włączeniu wskaż **Urządzenia do autostartu** (lista sparowanych urządzeń; audio na początku). Gdy połączy się zaznaczone urządzenie, po ok. 2 s zaczyna grać ostatnia stacja. Jeśli radio już gra, nic się nie dzieje. Urządzenia niezaznaczone (np. wzmacniacz, który obsługuje też inne źródła) niczego nie uruchamiają. Działa na każdej wersji Androida, ale tylko wtedy, gdy DeskClock jest na ekranie — aplikacja nie gra w tle. Na Androidzie 12 i nowszym potrzebna jest zgoda **„Urządzenia w pobliżu”**; aplikacja zapyta o nią po włączeniu opcji.
+- **Zatrzymaj po odłączeniu** — gdy rozłączy się głośnik lub słuchawki Bluetooth albo wyjmiesz przewód słuchawek, radio zatrzymuje się, zamiast grać z głośnika tabletu. Działa dla każdego urządzenia, niezależnie od listy autostartu.
 
 ## Sterowanie radiem przez WWW
 
@@ -111,7 +119,7 @@ Komunikat jest widoczny przez sekundę. Kreska „–” oznacza, że akcji nie 
 
 ## Pogoda, efekty i jasność
 
-Pogoda jest pobierana z Open‑Meteo co 15 minut, zgodnie z lokalizacją i modelem wybranym w Ustawieniach. Godzina obok ikony odświeżania na ekranie głównym oznacza czas ostatniego udanego pobrania pogody. Ostrzeżenia IMGW korzystają z ustawionej lokalizacji TERYT i źródła danych IMGW‑PIB.
+Pogoda jest pobierana z Open‑Meteo co 15 minut, zgodnie z lokalizacją i modelem wybranym w Ustawieniach. **Ustawienia → Wygląd → Temperatura na ekranie** wybiera, co pokazuje duża temperatura: **Rzeczywista** (domyślnie), **Odczuwalna** albo **Obie** (pod spodem mniejsze „odcz. −7°”). Min/max i prognoza są zawsze rzeczywiste. Godzina obok ikony odświeżania na ekranie głównym oznacza czas ostatniego udanego pobrania pogody. Ostrzeżenia IMGW korzystają z ustawionej lokalizacji TERYT i źródła danych IMGW‑PIB.
 
 Źródłem pochodzenia danych jest Instytut Meteorologii i Gospodarki Wodnej – Państwowy Instytut Badawczy. Dane Instytutu Meteorologii i Gospodarki Wodnej – Państwowego Instytutu Badawczego zostały przetworzone.
 
@@ -138,6 +146,15 @@ W **Ustawienia → Jakość powietrza** zaznacz **Pokazuj jakość powietrza**. 
 - Najbliższa stacja jest liczona na urządzeniu; do GIOŚ trafia wyłącznie numer stacji.
 
 Źródło danych: GIOŚ - EKOINFONET. Dane są udostępniane na licencji CC BY 4.0. DeskClock wykorzystuje fragment danych (bieżący indeks jednej stacji) w formie skróconej i przetworzonej. Dane nie są na bieżąco weryfikowane i mogą ulec zmianie.
+
+## Kopia zapasowa
+
+**Ustawienia → Kopia zapasowa** przenosi konfigurację na inne urządzenie albo zabezpiecza ją przed resetem.
+
+- **Eksportuj kopię** zapisuje w jednym pliku JSON: wszystkie ustawienia, układ ekranu i listę stacji radiowych. Plik możesz zapisać lokalnie albo np. na Dysku Google.
+- **Importuj kopię** pokazuje, co jest w pliku, i pozwala odznaczyć części: **Ustawienia**, **Układ ekranu**, **Stacje radiowe**. Dla stacji wybierasz **Zastąp obecną listę** albo **Dopisz brakujące stacje**.
+- Układ z ekranu o innych proporcjach (np. z telefonu 20:9 na tablet 4:3) też da się wczytać — jest wtedy oznaczony, bo może wymagać poprawek w edytorze. Poprzedni układ trafia do historii edytora, więc można do niego wrócić.
+- W kopii **nie ma**: zdjęć z ramki, wykrytej lokalizacji, zapamiętanej sieci Wi-Fi, sparowanych urządzeń Bluetooth do autostartu, wyboru kalendarzy, danych podręcznych (pogoda, ostrzeżenia, jakość powietrza) ani logu. O uprawnienia nowe urządzenie zapyta od nowa.
 
 ## Aktualizacje OTA
 
