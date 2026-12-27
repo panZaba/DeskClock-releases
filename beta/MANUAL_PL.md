@@ -119,7 +119,7 @@ Komunikat jest widoczny przez sekundę. Kreska „–” oznacza, że akcji nie 
 
 ## Pogoda, efekty i jasność
 
-Pogoda jest pobierana z Open‑Meteo co 15 minut, zgodnie z lokalizacją i modelem wybranym w Ustawieniach. **Ustawienia → Wygląd → Temperatura na ekranie** wybiera, co pokazuje duża temperatura: **Rzeczywista** (domyślnie), **Odczuwalna** albo **Obie** (pod spodem mniejsze „odcz. −7°”). Min/max i prognoza są zawsze rzeczywiste. Godzina obok ikony odświeżania na ekranie głównym oznacza czas ostatniego udanego pobrania pogody. Ostrzeżenia IMGW korzystają z ustawionej lokalizacji TERYT i źródła danych IMGW‑PIB.
+Pogoda jest pobierana z Open‑Meteo co 15 minut, zgodnie z lokalizacją i modelem wybranym w Ustawieniach. **Ustawienia → Wygląd → Temperatura na ekranie** wybiera, co pokazuje duża temperatura: **Rzeczywista** (domyślnie), **Odczuwalna** albo **Obie** (pod spodem mniejsze „(−7°C)”). Min/max i prognoza są zawsze rzeczywiste. **Ustawienia → Wygląd → Pokazuj wilgotność** (domyślnie wyłączone) sprawia, że pole ciśnienia co 5 sekund pokazuje na zmianę ciśnienie i kroplę z wilgotnością względną, np. „65%”. Gdy brak danych o wilgotności, widać samo ciśnienie. Godzina obok ikony odświeżania na ekranie głównym oznacza czas ostatniego udanego pobrania pogody. Ostrzeżenia IMGW korzystają z ustawionej lokalizacji TERYT i źródła danych IMGW‑PIB.
 
 Źródłem pochodzenia danych jest Instytut Meteorologii i Gospodarki Wodnej – Państwowy Instytut Badawczy. Dane Instytutu Meteorologii i Gospodarki Wodnej – Państwowego Instytutu Badawczego zostały przetworzone.
 

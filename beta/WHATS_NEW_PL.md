@@ -3,11 +3,12 @@
 ## 4.6.x — kopia zapasowa, temperatura odczuwalna, radio i Bluetooth
 
 - **Kopia zapasowa.** Nowa sekcja **Ustawienia → Kopia zapasowa**. **Eksportuj kopię** zapisuje ustawienia, układ ekranu i listę stacji radiowych w jednym pliku JSON. **Importuj kopię** pyta, co przywrócić (ustawienia / układ / stacje), a dla stacji: zastąpić listę czy dopisać brakujące. W kopii nie ma zdjęć z ramki ani danych tego konkretnego urządzenia (lokalizacja, Wi-Fi, sparowany Bluetooth). Dzięki za pomysł, C.k. Darczuk!
-- **Temperatura odczuwalna.** **Ustawienia → Wygląd → Temperatura na ekranie**: **Rzeczywista** (domyślnie, jak dotąd), **Odczuwalna** albo **Obie** — wtedy pod dużą temperaturą jest mniejsze „odcz. −7°”. Min/max i prognoza zostają rzeczywiste. Dzięki, Pa Ko!
+- **Temperatura odczuwalna.** **Ustawienia → Wygląd → Temperatura na ekranie**: **Rzeczywista** (domyślnie, jak dotąd), **Odczuwalna** albo **Obie** — wtedy pod dużą temperaturą jest mniejsze „(−7°C)”. Min/max i prognoza zostają rzeczywiste. Dzięki, Pa Ko!
 - **Ustawienia → Radio** (dawniej „Radio — sterowanie z sieci”) ma nową część **Odtwarzanie**. Wszystko domyślnie wyłączone:
   - **Nutka wznawia ostatnią stację** — gdy radio milczy, tapnięcie nutki włącza ostatnio graną stację. Gdy gra, tapnięcie otwiera panel jak dotąd.
   - **Graj po połączeniu Bluetooth** + **Urządzenia do autostartu** — radio startuje samo tylko po połączeniu urządzeń, które zaznaczysz. Wzmacniacz z innymi źródłami zostawiasz odznaczony i nie będzie się wpychał. Działa, gdy DeskClock jest na ekranie. Na Androidzie 12 i nowszym aplikacja poprosi o zgodę „Urządzenia w pobliżu”.
   - **Zatrzymaj po odłączeniu** — gdy rozłączy się głośnik Bluetooth albo wyjmiesz słuchawki, radio się zatrzymuje zamiast przeskoczyć na głośnik tabletu.
+- **Wilgotność powietrza.** **Ustawienia → Wygląd → Pokazuj wilgotność** (domyślnie wyłączone). Pole ciśnienia co 5 sekund pokazuje na zmianę ciśnienie i kroplę z wilgotnością, np. „65%”. Dane z Open-Meteo, z tego samego zapytania co pogoda.
 - **Panel radia:** odstęp między napisem „Głośność” a paskiem.
 
 ## 4.5.x — jakość powietrza, szybsza ramka, panel radia
