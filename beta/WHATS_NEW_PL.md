@@ -2,13 +2,14 @@
 
 ## 4.6.x — kopia zapasowa, temperatura odczuwalna, radio i Bluetooth
 
-- **Kopia zapasowa.** Nowa sekcja **Ustawienia → Kopia zapasowa**. **Eksportuj kopię** zapisuje ustawienia, układ ekranu i listę stacji radiowych w jednym pliku JSON. **Importuj kopię** pyta, co przywrócić (ustawienia / układ / stacje), a dla stacji: zastąpić listę czy dopisać brakujące. W kopii nie ma zdjęć z ramki ani danych tego konkretnego urządzenia (lokalizacja, Wi-Fi, sparowany Bluetooth). Dzięki za pomysł, C.k. Darczuk!
-- **Temperatura odczuwalna.** **Ustawienia → Wygląd → Temperatura na ekranie**: **Rzeczywista** (domyślnie, jak dotąd), **Odczuwalna** albo **Obie** — wtedy pod dużą temperaturą jest mniejsze „(−7°C)”. Min/max i prognoza zostają rzeczywiste. Dzięki, Pa Ko!
-- **Ustawienia → Radio** (dawniej „Radio — sterowanie z sieci”) ma nową część **Odtwarzanie**. Wszystko domyślnie wyłączone:
+- **Uporządkowane menu ustawień.** Zamiast 13 pozycji jest kawa i 6 sekcji: **Ekran**, **Pogoda**, **Jasność i noc**, **Kalendarz**, **Radio i sterowanie**, **System**. Ikona i temperatura przeszły do **Pogody**, RDS i klawiatura/pilot do **Radia i sterowania**, aktualizacje i kopia zapasowa do **Systemu**. Twoje ustawienia zostają bez zmian.
+- **Kopia zapasowa.** Nowa sekcja **Ustawienia → System → Kopia zapasowa**. **Eksportuj kopię** zapisuje ustawienia, układ ekranu i listę stacji radiowych w jednym pliku JSON. **Importuj kopię** pyta, co przywrócić (ustawienia / układ / stacje), a dla stacji: zastąpić listę czy dopisać brakujące. W kopii nie ma zdjęć z ramki ani danych tego konkretnego urządzenia (lokalizacja, Wi-Fi, sparowany Bluetooth). Dzięki za pomysł, C.k. Darczuk!
+- **Temperatura odczuwalna.** **Ustawienia → Pogoda → Wyświetlanie → Temperatura na ekranie**: **Rzeczywista** (domyślnie, jak dotąd), **Odczuwalna** albo **Obie** — wtedy pod dużą temperaturą jest mniejsze „(−7°C)”. Min/max i prognoza zostają rzeczywiste. Dzięki, Pa Ko!
+- **Ustawienia → Radio i sterowanie** ma nową część **Odtwarzanie**. Wszystko domyślnie wyłączone:
   - **Nutka wznawia ostatnią stację** — gdy radio milczy, tapnięcie nutki włącza ostatnio graną stację. Gdy gra, tapnięcie otwiera panel jak dotąd.
   - **Graj po połączeniu Bluetooth** + **Urządzenia do autostartu** — radio startuje samo tylko po połączeniu urządzeń, które zaznaczysz. Wzmacniacz z innymi źródłami zostawiasz odznaczony i nie będzie się wpychał. Działa, gdy DeskClock jest na ekranie. Na Androidzie 12 i nowszym aplikacja poprosi o zgodę „Urządzenia w pobliżu”.
   - **Zatrzymaj po odłączeniu** — gdy rozłączy się głośnik Bluetooth albo wyjmiesz słuchawki, radio się zatrzymuje zamiast przeskoczyć na głośnik tabletu.
-- **Wilgotność powietrza.** **Ustawienia → Wygląd → Pokazuj wilgotność** (domyślnie wyłączone). Pole ciśnienia co 5 sekund pokazuje na zmianę ciśnienie i kroplę z wilgotnością, np. „65%”. Dane z Open-Meteo, z tego samego zapytania co pogoda.
+- **Wilgotność powietrza.** **Ustawienia → Pogoda → Wyświetlanie → Pokazuj wilgotność** (domyślnie wyłączone). Pole ciśnienia co 5 sekund pokazuje na zmianę ciśnienie i kroplę z wilgotnością, np. „65%”. Dane z Open-Meteo, z tego samego zapytania co pogoda.
 - **Panel radia:** odstęp między napisem „Głośność” a paskiem.
 
 ## 4.5.x — jakość powietrza, szybsza ramka, panel radia
@@ -35,7 +36,7 @@
 - **Duży komunikat na ekranie** po każdym poleceniu z klawiatury: ikona i krótki tekst (np. głośnik „+ 45”, radio „>>”, serce „3”, zegarek „60”), widoczny przez sekundę i czytelny z kilku metrów.
 - **Nowe przyciski na stronie WWW:** **Sleep**, **Refresh**, **Zdjęcie >>** (aktywny tylko w trybie ramki) i **RDS ON/OFF**.
 
-## 4.2.x — ramka na zdjęcia, Bluetooth, nowy katalog stacji
+## 4.2 — ramka na zdjęcia, Bluetooth, nowy katalog stacji
 
 - **Cyfrowa ramka na zdjęcia.** Tło „Zdjęcia (ramka)” pokazuje zbiór zdjęć zamiast jednego obrazu. Zdjęcia dodasz kilka naraz, usuniesz zaznaczone, ustawisz zmianę co 3, 5, 10, 15 lub 30 minut (od 4.5.x także co 1 minutę) i kolejność: wg nazwy, wg daty zdjęcia (EXIF) albo losowo. Dotychczasowe zdjęcie tła trafiło do zbioru automatycznie. Zdjęcia z telefonu nie są już obrócone.
 - **Bluetooth w panelu radia i na stronie WWW** (Android do 11, np. tablet z Androidem 7): włączanie/wyłączanie Bluetooth i wybór sparowanego głośnika.
