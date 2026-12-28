@@ -9,7 +9,7 @@ Instrukcja dotyczy bieżącej wersji aplikacji publikowanej w repozytorium `panZ
 - **Pogoda** — Źródło i lokalizacja, Wyświetlanie (prognoza, temperatura rzeczywista/odczuwalna, wilgotność, kolory temperatur, ikona pogody), Efekty, Ostrzeżenia IMGW, Jakość powietrza.
 - **Jasność i noc** — czujnik światła, harmonogram nocy i przyciemnianie.
 - **Kalendarz** — wybór kalendarzy, synchronizacja, wielkość tekstu.
-- **Radio i sterowanie** — Odtwarzanie (RDS, nutka, Bluetooth), sterowanie z przeglądarki, Klawiatura i pilot.
+- **Radio i sterowanie** — Odtwarzanie (RDS, nutka, Bluetooth), sterowanie z przeglądarki, Chromecast (dodatek), Klawiatura i pilot.
 - **System** — Aktualizacje, Kopia zapasowa, Urządzenie (Wi-Fi, autostart, restart), Pomoc i informacje (instrukcja, diagnostyka, o aplikacji).
 
 ## Ekran główny
@@ -73,6 +73,18 @@ W **Ustawienia → Radio i sterowanie → Odtwarzanie** są trzy opcje, wszystki
 - **Nutka wznawia ostatnią stację** — gdy radio milczy, tapnięcie nutki na ekranie głównym włącza ostatnio graną stację (albo pierwszą z listy). Gdy radio gra, tapnięcie otwiera panel radia, jak bez tej opcji.
 - **Graj po połączeniu Bluetooth** — po włączeniu wskaż **Urządzenia do autostartu** (lista sparowanych urządzeń; audio na początku). Gdy połączy się zaznaczone urządzenie, po ok. 2 s zaczyna grać ostatnia stacja. Jeśli radio już gra, nic się nie dzieje. Urządzenia niezaznaczone (np. wzmacniacz, który obsługuje też inne źródła) niczego nie uruchamiają. Działa na każdej wersji Androida, ale tylko wtedy, gdy DeskClock jest na ekranie — aplikacja nie gra w tle. Na Androidzie 12 i nowszym potrzebna jest zgoda **„Urządzenia w pobliżu”**; aplikacja zapyta o nią po włączeniu opcji.
 - **Zatrzymaj po odłączeniu** — gdy rozłączy się głośnik lub słuchawki Bluetooth albo wyjmiesz przewód słuchawek, radio zatrzymuje się, zamiast grać z głośnika tabletu. Działa dla każdego urządzenia, niezależnie od listy autostartu.
+
+### Chromecast — dodatek (eksperymentalny)
+
+Radio może grać na głośniku Google Cast (Nest, Smart Clock, telewizor z Google TV). Obsługuje to osobna, mała aplikacja **DeskClock Cast** — kto jej nie zainstaluje, nie zobaczy w DeskClocku żadnych zmian.
+
+- Instalacja: pobierz plik **DeskClockCast.apk** ze strony DeskClock-releases i zainstaluj go jak każdą aplikację spoza sklepu. DeskClock sam niczego nie pobiera ani nie instaluje — aktualizuje wyłącznie samego siebie.
+- Dodatek wymaga Androida 5.0 lub nowszego i usług Google Play.
+- Po instalacji w panelu radia pojawia się przycisk **📺 Graj na głośniku Cast…**. Wybierz głośnik — grająca stacja od razu przenosi się na niego, a kolejne stacje z panelu, pilota i strony WWW też grają na głośniku. Suwak głośności steruje głośnością głośnika.
+- Ten sam przycisk (**📺 nazwa · zmień / rozłącz**) pozwala rozłączyć głośnik. Po rozłączeniu radio się zatrzymuje, nie przeskakuje na tablet.
+- Podczas grania na głośniku nie działają korektor ani RDS — dźwięk nie przechodzi przez tablet.
+- Wyjście z ekranu zegara zatrzymuje radio także na głośniku (jak zwykle: radio nie gra w tle).
+- Nie każdy strumień zagra na głośniku Cast. Jeśli stacja nie ruszy, panel pokaże błąd — wtedy wybierz inny adres tej stacji.
 
 ## Sterowanie radiem przez WWW
 
