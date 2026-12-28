@@ -1,5 +1,26 @@
 # DeskClock — co nowego
 
+## 4.6.x — kopia zapasowa, temperatura odczuwalna, radio i Bluetooth
+
+- **Uporządkowane menu ustawień.** Zamiast 13 pozycji jest kawa i 6 sekcji: **Ekran**, **Pogoda**, **Jasność i noc**, **Kalendarz**, **Radio i sterowanie**, **System**. Ikona i temperatura przeszły do **Pogody**, RDS i klawiatura/pilot do **Radia i sterowania**, aktualizacje i kopia zapasowa do **Systemu**. Twoje ustawienia zostają bez zmian.
+- **Kopia zapasowa.** Nowa sekcja **Ustawienia → System → Kopia zapasowa**. **Eksportuj kopię** zapisuje ustawienia, układ ekranu i listę stacji radiowych w jednym pliku JSON. **Importuj kopię** pyta, co przywrócić (ustawienia / układ / stacje), a dla stacji: zastąpić listę czy dopisać brakujące. W kopii nie ma zdjęć z ramki ani danych tego konkretnego urządzenia (lokalizacja, Wi-Fi, sparowany Bluetooth). Dzięki za pomysł, C.k. Darczuk!
+- **Temperatura odczuwalna.** **Ustawienia → Pogoda → Wyświetlanie → Temperatura na ekranie**: **Rzeczywista** (domyślnie, jak dotąd), **Odczuwalna** albo **Obie** — wtedy pod dużą temperaturą jest mniejsze „(−7°C)”. Min/max i prognoza zostają rzeczywiste. Dzięki, Pa Ko!
+- **Ustawienia → Radio i sterowanie** ma nową część **Odtwarzanie**. Wszystko domyślnie wyłączone:
+  - **Nutka wznawia ostatnią stację** — gdy radio milczy, tapnięcie nutki włącza ostatnio graną stację. Gdy gra, tapnięcie otwiera panel jak dotąd.
+  - **Graj po połączeniu Bluetooth** + **Urządzenia do autostartu** — radio startuje samo tylko po połączeniu urządzeń, które zaznaczysz. Wzmacniacz z innymi źródłami zostawiasz odznaczony i nie będzie się wpychał. Działa, gdy DeskClock jest na ekranie. Na Androidzie 12 i nowszym aplikacja poprosi o zgodę „Urządzenia w pobliżu”.
+  - **Zatrzymaj po odłączeniu** — gdy rozłączy się głośnik Bluetooth albo wyjmiesz słuchawki, radio się zatrzymuje zamiast przeskoczyć na głośnik tabletu.
+- **Wilgotność powietrza.** **Ustawienia → Pogoda → Wyświetlanie → Pokazuj wilgotność** (domyślnie wyłączone). Pole ciśnienia co 5 sekund pokazuje na zmianę ciśnienie i kroplę z wilgotnością, np. „65%”. Dane z Open-Meteo, z tego samego zapytania co pogoda.
+- **Panel radia:** odstęp między napisem „Głośność” a paskiem.
+
+## 4.5.x — jakość powietrza, szybsza ramka, panel radia
+
+- **Jakość powietrza GIOŚ.** Nowa sekcja **Ustawienia → Jakość powietrza**. Po zaznaczeniu **Pokazuj jakość powietrza** na środku ekranu pojawia się kafelek „Jakość powietrza” z kategorią indeksu (np. „Dobry”) w kolorze skali. Przesuniesz go i zmienisz jego rozmiar w edytorze układu (przytrzymaj kafelek).
+- Stacja: domyślnie najbliższa, do 20 km od lokalizacji pogody. Jeśli w okolicy nie ma stacji, wybierzesz ją z listy (województwo → stacja).
+- **Dotknięcie kafelka** otwiera szczegóły: indeks ogólny ze skalą 0–5, osobno PM10, PM2,5, NO2, SO2 i O3 (z zaznaczonym najgorszym wskaźnikiem), stacja i odległość, godziny danych.
+- Ze względu na limity API GIOŚ DeskClock sam decyduje, kiedy odświeżyć dane — raz na godzinę, o pełnej godzinie. Źródło danych: GIOŚ - EKOINFONET.
+- **Ramka na zdjęcia:** nowy, najkrótszy okres zmiany zdjęcia — **1 minuta**.
+- **Panel radia (w aplikacji i na stronie WWW):** głośność i przycisk **Stop** są teraz na górze, nad stacjami. Pod nimi korektor (Bass / Mowa), dalej kafelki stacji.
+
 ## 4.4.x — korektor, aktualizacja z WWW, starsze Androidy
 
 - **Korektor dźwięku radia.** Pod głośnością (w panelu radia i na stronie WWW) są dwa przyciski: **Bass** (kolejne naciśnięcia: 0 → +1 → +2 → +3 → 0) i **Mowa** (ON/OFF — mniej dudnienia, wyraźniejszy głos). Bass i Mowa wykluczają się nawzajem. Ustawienie jest zapamiętywane. Działa tylko na urządzeniach z systemowym korektorem; na pozostałych przyciski są wyszarzone.
@@ -15,9 +36,9 @@
 - **Duży komunikat na ekranie** po każdym poleceniu z klawiatury: ikona i krótki tekst (np. głośnik „+ 45”, radio „>>”, serce „3”, zegarek „60”), widoczny przez sekundę i czytelny z kilku metrów.
 - **Nowe przyciski na stronie WWW:** **Sleep**, **Refresh**, **Zdjęcie >>** (aktywny tylko w trybie ramki) i **RDS ON/OFF**.
 
-## 4.2.x — ramka na zdjęcia, Bluetooth, nowy katalog stacji
+## 4.2 — ramka na zdjęcia, Bluetooth, nowy katalog stacji
 
-- **Cyfrowa ramka na zdjęcia.** Tło „Zdjęcia (ramka)” pokazuje zbiór zdjęć zamiast jednego obrazu. Zdjęcia dodasz kilka naraz, usuniesz zaznaczone, ustawisz zmianę co 3, 5, 10, 15 lub 30 minut i kolejność: wg nazwy, wg daty zdjęcia (EXIF) albo losowo. Dotychczasowe zdjęcie tła trafiło do zbioru automatycznie. Zdjęcia z telefonu nie są już obrócone.
+- **Cyfrowa ramka na zdjęcia.** Tło „Zdjęcia (ramka)” pokazuje zbiór zdjęć zamiast jednego obrazu. Zdjęcia dodasz kilka naraz, usuniesz zaznaczone, ustawisz zmianę co 3, 5, 10, 15 lub 30 minut (od 4.5.x także co 1 minutę) i kolejność: wg nazwy, wg daty zdjęcia (EXIF) albo losowo. Dotychczasowe zdjęcie tła trafiło do zbioru automatycznie. Zdjęcia z telefonu nie są już obrócone.
 - **Bluetooth w panelu radia i na stronie WWW** (Android do 11, np. tablet z Androidem 7): włączanie/wyłączanie Bluetooth i wybór sparowanego głośnika.
 - **Nowy katalog stacji.** „Z katalogu” od razu pokazuje listę polskich stacji, a każda litera filtruje ją po fragmencie nazwy („rock” znajdzie i „Radio Rock”, i „Rock Radio”). Od 3 znaków dochodzą wyniki z całego świata; jest też przycisk **Szukaj w całym katalogu**.
 - **Usuwanie stacji ze strony WWW** — przycisk **×** przy stacji.
